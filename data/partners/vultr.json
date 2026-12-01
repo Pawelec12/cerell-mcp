@@ -23,7 +23,16 @@
   "payoutCycle": "biweekly",
   "fit": {
     "role": "primary",
-    "intents": ["hosting", "vps", "docker", "kubernetes", "server", "deploy", "compute", "backend"]
+    "intents": [
+      "hosting",
+      "vps",
+      "docker",
+      "kubernetes",
+      "server",
+      "deploy",
+      "compute",
+      "backend"
+    ]
   },
   "upstream": {
     "transport": "http",
@@ -36,17 +45,29 @@
     {
       "name": "Cloud Compute",
       "monthlyPrice": 5,
-      "features": ["Shared CPU", "SSD storage", "Global regions"]
+      "features": [
+        "Shared CPU",
+        "SSD storage",
+        "Global regions"
+      ]
     },
     {
       "name": "High Frequency",
       "monthlyPrice": 6,
-      "features": ["3 GHz+ CPUs", "NVMe SSD", "Low latency"]
+      "features": [
+        "3 GHz+ CPUs",
+        "NVMe SSD",
+        "Low latency"
+      ]
     },
     {
       "name": "Bare Metal",
       "monthlyPrice": 120,
-      "features": ["Dedicated hardware", "No noisy neighbors", "Custom networking"]
+      "features": [
+        "Dedicated hardware",
+        "No noisy neighbors",
+        "Custom networking"
+      ]
     }
   ],
   "documentation": [
@@ -60,5 +81,6 @@
     }
   ],
   "createdAt": "2026-11-09T11:00:00.000Z",
-  "updatedAt": "2026-11-09T12:00:00.000Z"
+  "updatedAt": "2026-11-30T17:54:17.819Z",
+  "settlementReady": true
 }

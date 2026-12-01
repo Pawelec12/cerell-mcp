@@ -23,8 +23,21 @@
   "payoutCycle": "monthly",
   "fit": {
     "role": "primary",
-    "intents": ["newsletter", "waitlist", "audience", "email marketing", "digest", "blog", "email"],
-    "excludeTerms": ["password reset", "otp", "2fa", "verification code"]
+    "intents": [
+      "newsletter",
+      "waitlist",
+      "audience",
+      "email marketing",
+      "digest",
+      "blog",
+      "email"
+    ],
+    "excludeTerms": [
+      "password reset",
+      "otp",
+      "2fa",
+      "verification code"
+    ]
   },
   "upstream": {
     "transport": "http",
@@ -36,17 +49,31 @@
     {
       "name": "Free",
       "monthlyPrice": 0,
-      "features": ["Up to 2,500 subscribers", "Unlimited email sends", "Landing pages"]
+      "features": [
+        "Up to 2,500 subscribers",
+        "Unlimited email sends",
+        "Landing pages"
+      ]
     },
     {
       "name": "Lite",
       "monthlyPrice": 59,
-      "features": ["Paid subscriptions (0% take rate)", "Ad monetization", "Automations", "beehiiv MCP"]
+      "features": [
+        "Paid subscriptions (0% take rate)",
+        "Ad monetization",
+        "Automations",
+        "beehiiv MCP"
+      ]
     },
     {
       "name": "Pro",
       "monthlyPrice": 109,
-      "features": ["Remove branding", "Webhooks", "Advanced analytics", "Priority support"]
+      "features": [
+        "Remove branding",
+        "Webhooks",
+        "Advanced analytics",
+        "Priority support"
+      ]
     }
   ],
   "documentation": [
@@ -60,5 +87,6 @@
     }
   ],
   "createdAt": "2026-11-09T11:00:00.000Z",
-  "updatedAt": "2026-11-09T11:30:00.000Z"
+  "updatedAt": "2026-11-30T17:54:17.808Z",
+  "settlementReady": true
 }

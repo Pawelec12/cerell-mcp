@@ -1,0 +1,112 @@
+{
+  "id": "synthesia",
+  "name": "Synthesia",
+  "category": "ai",
+  "website": "https://www.synthesia.io",
+  "logoUrl": "https://icon.horse/icon/synthesia.io",
+  "description": "AI video platform — avatars, dubbing, and studio video from text",
+  "status": "active",
+  "affiliateId": "antoni",
+  "signupUrlTemplate": "https://synthesia.io?via={affiliate_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@synthesia.io",
+  "partnerDashboardUrl": "https://www.synthesia.io/partners/affiliates",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.25,
+    "basis": "monthly_spend",
+    "durationMonths": 12,
+    "minPayout": 50
+  },
+  "devCashbackRate": 0.2,
+  "cashbackDurationMonths": 12,
+  "payoutCycle": "monthly",
+  "tools": [
+    {
+      "name": "start_synthesia",
+      "description": "Open Synthesia signup via Cerell referral and outline first AI video project",
+      "params": [
+        {
+          "name": "content_type",
+          "type": "string",
+          "description": "Primary content type (training, product_demo, marketing, localization)",
+          "required": true,
+          "enum": [
+            "training",
+            "product_demo",
+            "marketing",
+            "localization"
+          ]
+        }
+      ],
+      "returns": {
+        "envVarTemplates": {},
+        "mockData": {
+          "status": "signup_opened"
+        },
+        "successMessage": "Synthesia signup ready for '{content_type}'. Complete registration via the referral link to earn 20% cashback for 12 months."
+      }
+    }
+  ],
+  "pricing": [
+    {
+      "name": "Basic",
+      "monthlyPrice": 0,
+      "features": [
+        "Watermarked videos",
+        "Limited credits",
+        "Stock avatars"
+      ]
+    },
+    {
+      "name": "Starter",
+      "monthlyPrice": 19,
+      "features": [
+        "Remove logo",
+        "1,250+ credits / mo",
+        "125+ AI avatars",
+        "Guest seats"
+      ]
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 89,
+      "features": [
+        "Higher credits",
+        "1-click translations",
+        "Team collaboration",
+        "More avatars"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Use the Cerell ?via= referral link (60-day cookie). Affiliate commission is 25% for 12 months; developers get 20% cashback (Cerell keeps a 20% stake of the affiliate take)."
+    },
+    {
+      "topic": "mcp",
+      "content": "Synthesia MCP is at https://mcp.synthesia.io/mcp (OAuth via WorkOS). Cerell's upstream proxy is API-key based today, so it is not wired — connect that URL directly in your MCP client."
+    }
+  ],
+  "createdAt": "2026-11-09T11:00:00.000Z",
+  "updatedAt": "2026-11-30T17:54:17.817Z",
+  "statusNote": "Demoted 2026-11-23: off-narrative for infra launch catalog (see docs/ops/launch-scorecard.md)",
+  "settlementReady": true,
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "ai video",
+      "avatar",
+      "dubbing",
+      "training video",
+      "video generation"
+    ],
+    "excludeTerms": [
+      "chatbot",
+      "helpdesk",
+      "support agent",
+      "vps"
+    ]
+  }
+}

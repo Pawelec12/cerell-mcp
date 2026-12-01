@@ -1,6 +1,6 @@
 {
   "name": "@cerell/mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Cerell MCP server — provision, monitor, and earn cashback on your infrastructure stack from AI code editors",
   "type": "module",
   "bin": {
@@ -22,7 +22,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsc --watch",
-    "test": "npm run build && node --test test/server.test.mjs",
+    "test": "npm run build && node --test test/server.test.mjs test/job-matching.test.mjs",
     "test:workflow": "npm run build && node test-workflow.mjs",
     "pack:mcpb": "node scripts/pack-mcpb.mjs",
     "inspector": "npx @modelcontextprotocol/inspector node dist/index.js"

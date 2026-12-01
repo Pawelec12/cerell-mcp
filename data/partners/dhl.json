@@ -1,0 +1,121 @@
+{
+  "id": "dhl",
+  "name": "DHL Fulfillment Network",
+  "category": "ecommerce",
+  "website": "https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network.html",
+  "logoUrl": "https://icon.horse/icon/dhl.com",
+  "description": "DHL e-commerce fulfillment (warehousing, pick/pack, last-mile). No live MCP. Referral code EXT5H7 on Get a quote → €1,000 DHL voucher at go-live → Cerell pays you $800. Europe-only affiliate program.",
+  "status": "active",
+  "affiliateId": "EXT5H7",
+  "signupUrlTemplate": "https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network/get-a-quote.html",
+  "trackingCookieDays": 365,
+  "partnerContactEmail": "affiliates@dhl.com",
+  "partnerDashboardUrl": "https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network/affiliate-program.html",
+  "commission": {
+    "type": "one_time",
+    "amountPerSignup": 1000,
+    "conditionDescription": "€1,000 multi-brand shopping voucher (Best Choice) paid by DHL after referred customer Go-Live. Cerell pays the referring developer $800 cashback once that voucher is confirmed. Lead must use Referral ID EXT5H7. Conversion window: 12 months from lead. Program currently Europe affiliates only.",
+    "minPayout": 1000
+  },
+  "devCashbackRate": 0,
+  "cashbackDurationMonths": null,
+  "payoutCycle": "on_go_live",
+  "publicDisclosure": "Referred customers get Advanced Analytics free (€1,200/yr) for as long as they remain a DFN customer. Referrer cashback: $800 after Go-Live (from Cerell’s €1,000 DHL voucher).",
+  "tools": [
+    {
+      "name": "start_dhl_fulfillment",
+      "description": "Open DHL Fulfillment Network Get a quote and show Referral ID EXT5H7 plus voucher claim steps",
+      "params": [
+        {
+          "name": "ship_volume",
+          "type": "string",
+          "description": "Rough annual parcel volume if known (helps the lead request)",
+          "required": false
+        }
+      ],
+      "returns": {
+        "envVarTemplates": {},
+        "mockData": {
+          "status": "quote_form_opened",
+          "referralId": "EXT5H7",
+          "quoteUrl": "https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network/get-a-quote.html",
+          "cashbackUsd": 800,
+          "dhlVoucherEur": 1000,
+          "mcpConnected": false
+        },
+        "successMessage": "DHL Fulfillment has no Cerell MCP upstream. To claim $800: (1) Open the global Get a quote form. (2) Fill company details. (3) Enter Referral ID EXT5H7 (also put the code in Your request if asked). (4) Tell the lead they get Advanced Analytics free (€1,200/yr). (5) DHL marks the lead; when they Go-Live you qualify. (6) DHL issues Cerell a €1,000 voucher; Cerell pays you $800. Do not use Express pl-en Get a quote — that page does not attribute EXT5H7."
+      }
+    },
+    {
+      "name": "dhl_voucher_claim_steps",
+      "description": "List exact steps to attribute a lead and earn the $800 cashback from the DHL €1,000 affiliate voucher",
+      "params": [],
+      "returns": {
+        "envVarTemplates": {},
+        "mockData": {
+          "referralId": "EXT5H7",
+          "cashbackUsd": 800,
+          "dhlVoucherEur": 1000,
+          "mcpConnected": false,
+          "steps": [
+            "Share https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network/get-a-quote.html (global DFN form, not Express shipping).",
+            "Lead completes Get a quote with company name, website, sector, and request details.",
+            "Lead enters Referral ID EXT5H7 (required). Also include EXT5H7 in Your request if the form prompts for it.",
+            "Tell the lead: referred customers get Advanced Analytics free (€1,200/yr) while they stay on DFN.",
+            "DHL receives the lead and attributes it to EXT5H7.",
+            "Lead must become a paying DFN customer and reach Go-Live (logistics operations start) within 12 months.",
+            "DHL pays Cerell a €1,000 Best Choice multi-brand voucher after Go-Live.",
+            "Cerell records the settlement and pays the developer $800 cashback (wallet/payout).",
+            "Excluded goods for leads: perishables, hazardous goods, pharmaceuticals."
+          ]
+        },
+        "successMessage": "Voucher claim checklist: quote form → Referral ID EXT5H7 → DHL attributes lead → customer Go-Live ≤12 mo → DHL €1,000 voucher to Cerell → you get $800. No MCP connect step — DFN has no upstream MCP in Cerell (Parcel DE sandbox MCP is a different DHL product)."
+      }
+    }
+  ],
+  "pricing": [
+    {
+      "name": "Fulfillment Network",
+      "monthlyPrice": 0,
+      "features": [
+        "Custom quote by volume and markets",
+        "Warehousing + pick/pack",
+        "Multi-carrier last mile",
+        "MySupplyChain dashboards",
+        "Referred: Advanced Analytics free (€1,200/yr)"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Use only https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network/get-a-quote.html. Enter Referral ID EXT5H7. Do not use https://www.dhl.com/pl-en/home/get-a-quote.html (Express) — that form does not attribute this affiliate code. Referred customer benefit: Advanced Analytics free (€1,200/yr)."
+    },
+    {
+      "topic": "claim",
+      "content": "How the €1,000 voucher / $800 cashback is earned: (1) Lead submits DFN Get a quote with Referral ID EXT5H7. (2) DHL attributes the lead to Cerell’s code. (3) Lead signs and reaches Go-Live (operations start) within 12 months. (4) DHL issues Cerell a €1,000 digital multi-brand voucher (Best Choice). (5) Cerell settles and pays the referring member $800. There is no self-serve redeem URL for the developer — payout is via Cerell wallet after go-live confirmation. Program FAQs: https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network/affiliate-program.html"
+    },
+    {
+      "topic": "mcp",
+      "content": "Not connected. DHL Fulfillment Network has no public MCP to proxy. DHL’s published MCP (https://api-sandbox.dhl.com/development/mcp/v1/, dhl-api-key header) is Sandbox-only for Parcel DE / tracking APIs — a different product from this affiliate program. Cerell exposes start_dhl_fulfillment and dhl_voucher_claim_steps instead."
+    },
+    {
+      "topic": "connection",
+      "content": "No API key or OAuth link for DFN cashback. Attribution = Referral ID EXT5H7 on Get a quote. Run dhl_voucher_claim_steps for the full checklist. Cashback unlocks only after referred customer Go-Live."
+    }
+  ],
+  "createdAt": "2026-11-11T22:25:00.000Z",
+  "updatedAt": "2026-11-30T17:54:17.811Z",
+  "statusNote": "Demoted 2026-11-23: off-narrative for infra launch catalog (see docs/ops/launch-scorecard.md)",
+  "settlementReady": true,
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "fulfillment",
+      "warehousing",
+      "shipping",
+      "logistics"
+    ],
+    "excludeTerms": []
+  }
+}

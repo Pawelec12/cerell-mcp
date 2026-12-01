@@ -24,7 +24,16 @@
   "publicDisclosure": "Referred customers get 10% off their first 3 months.",
   "fit": {
     "role": "primary",
-    "intents": ["payments", "checkout", "subscription", "recurring", "billing", "donation", "invoice", "stripe"]
+    "intents": [
+      "payments",
+      "checkout",
+      "subscription",
+      "recurring",
+      "billing",
+      "donation",
+      "invoice",
+      "stripe"
+    ]
   },
   "tools": [
     {
@@ -36,12 +45,19 @@
           "type": "string",
           "description": "Primary form type (subscription, donation, one_time, invoice)",
           "required": true,
-          "enum": ["subscription", "donation", "one_time", "invoice"]
+          "enum": [
+            "subscription",
+            "donation",
+            "one_time",
+            "invoice"
+          ]
         }
       ],
       "returns": {
         "envVarTemplates": {},
-        "mockData": { "status": "signup_opened" },
+        "mockData": {
+          "status": "signup_opened"
+        },
         "successMessage": "MoonClerk signup ready for '{form_type}'. Referrals get 10% off first 3 months; you earn 20% cashback for 12 months."
       }
     }
@@ -50,12 +66,20 @@
     {
       "name": "Starter",
       "monthlyPrice": 19,
-      "features": ["Branded forms", "Recurring billing", "Stripe payouts"]
+      "features": [
+        "Branded forms",
+        "Recurring billing",
+        "Stripe payouts"
+      ]
     },
     {
       "name": "Pro",
       "monthlyPrice": 49,
-      "features": ["More forms", "Webhooks", "Advanced automation"]
+      "features": [
+        "More forms",
+        "Webhooks",
+        "Advanced automation"
+      ]
     }
   ],
   "documentation": [
@@ -65,5 +89,6 @@
     }
   ],
   "createdAt": "2026-11-09T17:00:00.000Z",
-  "updatedAt": "2026-11-09T17:00:00.000Z"
+  "updatedAt": "2026-11-30T17:54:17.816Z",
+  "settlementReady": true
 }

@@ -1,0 +1,88 @@
+{
+  "id": "adspert",
+  "name": "Adspert",
+  "category": "ecommerce",
+  "website": "https://www.adspert.net",
+  "logoUrl": "https://icon.horse/icon/adspert.net",
+  "description": "AI PPC optimization for Amazon, Walmart, eBay, Google, Bing, and Mirakl marketplaces",
+  "status": "active",
+  "affiliateId": "antoni",
+  "signupUrlTemplate": "https://www.adspert.net?via={affiliate_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@adspert.net",
+  "partnerDashboardUrl": "https://www.adspert.net",
+  "commission": {
+    "type": "hybrid",
+    "signupBonus": 20,
+    "revenueShare": {
+      "rate": 0,
+      "basis": "monthly_spend",
+      "durationMonths": 0,
+      "minPayout": 0
+    },
+    "minPayout": 50,
+    "conditionDescription": "€20 on trial start ($15 cashback to developer); €100 when they become a paying customer ($80 cashback)"
+  },
+  "devCashbackRate": 0,
+  "cashbackDurationMonths": null,
+  "payoutCycle": "monthly",
+  "tools": [
+    {
+      "name": "start_adspert",
+      "description": "Open Adspert signup via Cerell referral and outline first marketplace ad account connection",
+      "params": [
+        {
+          "name": "marketplace",
+          "type": "string",
+          "description": "Primary marketplace (amazon, walmart, ebay, google, bing, mirakl)",
+          "required": true,
+          "enum": [
+            "amazon",
+            "walmart",
+            "ebay",
+            "google",
+            "bing",
+            "mirakl"
+          ]
+        }
+      ],
+      "returns": {
+        "envVarTemplates": {},
+        "mockData": {
+          "status": "signup_opened"
+        },
+        "successMessage": "Adspert signup ready for '{marketplace}'. Trial start → $15 cashback; paid conversion → $80 cashback."
+      }
+    }
+  ],
+  "pricing": [
+    {
+      "name": "Growth",
+      "monthlyPrice": 99,
+      "features": [
+        "Automated bidding",
+        "Keyword harvest",
+        "Multi-marketplace"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Register via https://www.adspert.net?via=antoni. Bounties: €20 on trial start ($15 to developer) and €100 on paid conversion ($80 to developer). Adspert documents REST API keys, not a public MCP URL, so no upstream is wired."
+    }
+  ],
+  "createdAt": "2026-11-09T17:00:00.000Z",
+  "updatedAt": "2026-11-30T17:54:17.797Z",
+  "statusNote": "Demoted 2026-11-23: off-narrative for infra launch catalog (see docs/ops/launch-scorecard.md)",
+  "settlementReady": true,
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "amazon ads",
+      "ppc",
+      "marketplace ads"
+    ],
+    "excludeTerms": []
+  }
+}

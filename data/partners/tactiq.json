@@ -1,0 +1,73 @@
+{
+  "id": "tactiq",
+  "name": "Tactiq",
+  "category": "ai",
+  "website": "https://tactiq.io",
+  "logoUrl": "https://icon.horse/icon/tactiq.io",
+  "description": "AI meeting transcription — live notes, summaries, and action items for Meet, Zoom, and Teams",
+  "status": "active",
+  "affiliateId": "antoni-widawski",
+  "signupUrlTemplate": "https://tactiq.io?via={affiliate_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@tactiq.io",
+  "partnerDashboardUrl": "https://tactiq.io",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.3,
+    "basis": "monthly_spend",
+    "durationMonths": null,
+    "minPayout": 50
+  },
+  "devCashbackRate": 0.25,
+  "cashbackDurationMonths": null,
+  "payoutCycle": "monthly",
+  "upstream": {
+    "transport": "http",
+    "url": "https://mcp.tactiq.io",
+    "auth": "oauth",
+    "headers": {}
+  },
+  "tools": [],
+  "pricing": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "features": [
+        "Limited transcriptions"
+      ]
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 12,
+      "features": [
+        "Unlimited meetings",
+        "AI summaries",
+        "Integrations"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Register via https://tactiq.io?via=antoni-widawski. 30% commission on all payments; developers get 25% cashback. MCP: https://mcp.tactiq.io (OAuth, no API key). Run connect tactiq and open authUrl."
+    }
+  ],
+  "createdAt": "2026-11-09T17:00:00.000Z",
+  "updatedAt": "2026-11-30T17:54:17.817Z",
+  "statusNote": "Demoted 2026-11-23: off-narrative for infra launch catalog (see docs/ops/launch-scorecard.md)",
+  "settlementReady": true,
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "meeting notes",
+      "transcript",
+      "transcription",
+      "zoom notes"
+    ],
+    "excludeTerms": [
+      "chatbot",
+      "avatar",
+      "vps"
+    ]
+  }
+}

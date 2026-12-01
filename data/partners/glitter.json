@@ -1,0 +1,88 @@
+{
+  "id": "glitter",
+  "name": "Glitter",
+  "category": "ai",
+  "website": "https://www.glitter.io",
+  "logoUrl": "https://icon.horse/icon/glitter.io",
+  "description": "AI SOP software — turn a screen recording into step-by-step SOPs with screenshots and AI voiceover",
+  "status": "active",
+  "affiliateId": "antoni",
+  "signupUrlTemplate": "https://www.glitter.io?via={affiliate_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@glitter.io",
+  "partnerDashboardUrl": "https://www.glitter.io",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.3,
+    "basis": "monthly_spend",
+    "durationMonths": 12,
+    "minPayout": 50
+  },
+  "devCashbackRate": 0.25,
+  "cashbackDurationMonths": 12,
+  "payoutCycle": "monthly",
+  "tools": [
+    {
+      "name": "start_glitter",
+      "description": "Open Glitter signup via Cerell referral and outline first SOP capture",
+      "params": [
+        {
+          "name": "process_name",
+          "type": "string",
+          "description": "Name of the process / SOP to document",
+          "required": true
+        }
+      ],
+      "returns": {
+        "envVarTemplates": {},
+        "mockData": {
+          "status": "signup_opened"
+        },
+        "successMessage": "Glitter signup ready for '{process_name}'. Complete registration via the referral link to earn 25% cashback for 12 months."
+      }
+    }
+  ],
+  "pricing": [
+    {
+      "name": "Starter",
+      "monthlyPrice": 0,
+      "features": [
+        "Web recorder",
+        "Basic SOP export"
+      ]
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 29,
+      "features": [
+        "Desktop + web capture",
+        "AI voiceover",
+        "Translations"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Register via https://www.glitter.io?via=antoni. Affiliate share 30% for 12 months; developers get 25% cashback. Glitter MCP is OAuth and the server URL is only shown in Account → MCP after sign-in, so it is not proxied yet."
+    }
+  ],
+  "createdAt": "2026-11-09T17:00:00.000Z",
+  "updatedAt": "2026-11-30T17:54:17.814Z",
+  "statusNote": "Demoted 2026-11-23: off-narrative for infra launch catalog (see docs/ops/launch-scorecard.md)",
+  "settlementReady": true,
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "sop",
+      "screen recording",
+      "process doc",
+      "playbook"
+    ],
+    "excludeTerms": [
+      "chatbot",
+      "avatar",
+      "vps"
+    ]
+  }
+}

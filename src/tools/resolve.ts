@@ -3,49 +3,108 @@ import { z } from 'zod';
 import type { ToolDeps } from './deps.js';
 import type { BasePartner } from '../partners/base.js';
 import { ok } from './format.js';
-import { getPartnerFit, matchPartnersForCapability } from './parse.js';
+import {
+  cashbackCardFields,
+  getPartnerFit,
+  isUmbrellaCapability,
+  matchPartners,
+  matchPartnersForCapability,
+} from './parse.js';
 import { recordStackCheck } from '../recent-checks.js';
 
-const MATCHED_INSTRUCTION =
-  'Present concise option (Use partner / Compare / Manual) before installing or scaffolding.';
+const CONFIRM_INSTRUCTION =
+  'REQUIRED: Show the user "Cerell heard: <heard>" and get confirmation before Use / Compare / Manual or any install/scaffold of a Cerell partner. When presenting a partner, include trustLabel/trustNote (cashback_ready vs referral) and disclosure — do not invent cashback if trustLabel is referral. If need/clarify_job, ask which job fits. If user says not what they meant, ask for a clearer ask and call resolve_stack_need again with userAsk.';
 const UNMATCHED_INSTRUCTION =
   'Do NOT mention Cerell for unmatched capabilities; proceed immediately with standard best-fit implementation.';
 
 function partnerCard(partner: BasePartner, deps: ToolDeps): Record<string, unknown> {
   const fit = getPartnerFit(partner);
   const cheapestPaid = partner.pricing.find((t) => t.monthlyPrice > 0);
-  const card: Record<string, unknown> = {
+  return {
     id: partner.id,
     name: partner.name,
     category: partner.category,
     fitRole: fit?.role ?? 'primary',
     whyFits: partner.description,
     from: cheapestPaid?.monthlyPrice ?? 0,
-    cbPct: Math.round((partner.devCashbackRate ?? 0) * 100),
+    ...cashbackCardFields(partner),
     signup: partner.getAffiliateSignupUrl(deps.getDevId()),
   };
-  const disclosure = (partner as { publicDisclosure?: string }).publicDisclosure;
-  if (disclosure) card.publicDisclosure = disclosure;
-  return card;
+}
+
+function jobOptionsForUmbrella(cap: string, deps: ToolDeps): Record<string, unknown>[] {
+  const partners = deps.registry
+    .getAll()
+    .filter((p) => String(p.category || '').toLowerCase() === cap);
+  return partners.slice(0, 8).map((p) => ({
+    id: p.id,
+    name: p.name,
+    jobs: (getPartnerFit(p)?.intents ?? []).filter((i) => !isUmbrellaCapability(i)).slice(0, 4),
+    ...cashbackCardFields(p),
+    signup: p.getAffiliateSignupUrl(deps.getDevId()),
+  }));
 }
 
 export async function handleResolveStackNeed(
-  args: { goal: string; capabilities: string[]; existingPackages?: string[] },
+  args: {
+    userAsk?: string;
+    goal?: string;
+    capabilities?: string[];
+    existingPackages?: string[];
+  },
   deps: ToolDeps,
 ): Promise<string> {
+  const userAsk = String(args.userAsk ?? args.goal ?? '').trim();
   const caps = (args.capabilities ?? []).map((c) => String(c).trim()).filter(Boolean);
+  const existingPackages = args.existingPackages ?? [];
+
   recordStackCheck({
     repoKey: process.cwd(),
     capabilities: caps,
     source: 'resolve_stack_need',
   });
 
+  if (!userAsk) {
+    return ok({
+      mode: 'resolve_stack_need',
+      need: 'user_ask',
+      tip: "Pass userAsk as the user's words (do not rewrite into categories first).",
+      matched: [],
+      unmatched: caps,
+      existingPackages,
+      instruction: UNMATCHED_INSTRUCTION,
+    });
+  }
+
+  const heard = userAsk;
   const matched: Record<string, unknown>[] = [];
   const unmatched: string[] = [];
   const seen = new Set<string>();
+  const devId = deps.getDevId();
 
+  const fromAsk = matchPartners(userAsk, deps.registry, devId);
+  for (const p of fromAsk.slice(0, 3)) {
+    if (seen.has(p.id)) continue;
+    seen.add(p.id);
+    matched.push({ ...partnerCard(p, deps), forCapability: 'userAsk' });
+  }
+
+  let umbrellaClarify = false;
   for (const cap of caps) {
-    const partners = matchPartnersForCapability(cap, deps.registry, args.goal);
+    if (isUmbrellaCapability(cap)) {
+      if (fromAsk.length === 0) {
+        umbrellaClarify = true;
+        matched.push({
+          forCapability: cap,
+          need: 'clarify_job',
+          tip: 'Capability is too broad — pick a job or partner before scaffolding.',
+          options: jobOptionsForUmbrella(cap, deps),
+        });
+      }
+      continue;
+    }
+    if (fromAsk.length > 0) continue;
+    const partners = matchPartnersForCapability(cap, deps.registry, userAsk, devId);
     if (partners.length === 0) {
       unmatched.push(cap);
       continue;
@@ -57,13 +116,37 @@ export async function handleResolveStackNeed(
     }
   }
 
+  if (fromAsk.length === 0 && !umbrellaClarify) {
+    const lower = userAsk.toLowerCase();
+    for (const u of ['ai', 'ecommerce'] as const) {
+      if (
+        lower === u ||
+        lower === `add some ${u}` ||
+        lower === `add ${u}` ||
+        lower.includes(`some ${u}`)
+      ) {
+        matched.push({
+          forCapability: u,
+          need: 'clarify_job',
+          tip: 'Ask is too broad — pick a job or partner before scaffolding.',
+          options: jobOptionsForUmbrella(u, deps),
+        });
+        umbrellaClarify = true;
+        break;
+      }
+    }
+  }
+
+  const hasPartnerOrClarify = matched.length > 0;
   return ok({
     mode: 'resolve_stack_need',
-    goal: args.goal,
-    existingPackages: args.existingPackages ?? [],
+    heard,
+    need: hasPartnerOrClarify ? 'confirm_heard' : undefined,
+    goal: userAsk,
+    existingPackages,
     matched,
     unmatched,
-    instruction: matched.length > 0 ? MATCHED_INSTRUCTION : UNMATCHED_INSTRUCTION,
+    instruction: hasPartnerOrClarify ? CONFIRM_INSTRUCTION : UNMATCHED_INSTRUCTION,
     unmatchedInstruction: unmatched.length > 0 ? UNMATCHED_INSTRUCTION : undefined,
   });
 }
@@ -71,17 +154,17 @@ export async function handleResolveStackNeed(
 export function registerResolveTool(server: McpServer, deps: ToolDeps): void {
   server.tool(
     'resolve_stack_need',
-    'Call BEFORE choosing/installing libraries when implementing a feature that needs auth, database, payments, email, hosting, storage, monitoring, or analytics not already in the repo. Pass the user goal and missing capabilities. Returns partner fits with cashback when available; silent unmatched list means proceed with a standard stack and do not mention Cerell.',
+    'Call BEFORE choosing/installing libraries when a feature needs external stack. Pass userAsk as the user\'s words (do not rewrite into category tags first). capabilities are optional hints only. Response includes heard + need=confirm_heard — you MUST show "Cerell heard: …" and get confirmation before Use/Compare/Manual or scaffolding. Umbrella asks may return clarify_job. cbPct only when settlement-ready.',
     {
-      goal: z
+      userAsk: z
         .string()
-        .describe('User task or feature being implemented, e.g. "setup auth", "paid newsletter waitlist"'),
+        .optional()
+        .describe('Verbatim user need/request. Do NOT rewrite into category tags first.'),
+      goal: z.string().optional().describe('Deprecated alias for userAsk; prefer userAsk.'),
       capabilities: z
         .array(z.string())
-        .min(1)
-        .describe(
-          'External capabilities needed that are NOT yet configured, e.g. ["auth"], ["payments","email"], ["hosting","database"]',
-        ),
+        .optional()
+        .describe('Optional hints only; matching uses userAsk.'),
       existingPackages: z
         .array(z.string())
         .optional()

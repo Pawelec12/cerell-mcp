@@ -15,7 +15,9 @@ export type PartnerCategory =
   | "storage"
   | "email"
   | "cache"
-  | "queue";
+  | "queue"
+  | "ai"
+  | "ecommerce";
 
 /** Definition of a single action a partner supports */
 export interface PartnerActionDef {

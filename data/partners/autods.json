@@ -1,0 +1,85 @@
+{
+  "id": "autods",
+  "name": "AutoDS",
+  "category": "ecommerce",
+  "website": "https://www.autods.com",
+  "logoUrl": "https://icon.horse/icon/autods.com",
+  "description": "Dropshipping automation — product import, price/stock sync, and order fulfillment",
+  "status": "active",
+  "affiliateId": "NjEwNDc2Mg==",
+  "signupUrlTemplate": "https://platform.autods.com/register?ref={affiliate_id}",
+  "trackingCookieDays": 30,
+  "partnerContactEmail": "affiliates@autods.com",
+  "partnerDashboardUrl": "https://platform.autods.com",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.2,
+    "basis": "monthly_spend",
+    "durationMonths": 3,
+    "minPayout": 50
+  },
+  "devCashbackRate": 0.15,
+  "cashbackDurationMonths": 3,
+  "payoutCycle": "monthly",
+  "upstream": {
+    "transport": "http",
+    "url": "https://mcp.autods.com/mcp",
+    "auth": "oauth",
+    "headers": {},
+    "oauthCallbackPort": 2048,
+    "oauthCallbackHost": "localhost"
+  },
+  "tools": [],
+  "pricing": [
+    {
+      "name": "Starter",
+      "monthlyPrice": 27,
+      "features": [
+        "Product research",
+        "Import to store",
+        "Basic automation"
+      ]
+    },
+    {
+      "name": "Professional",
+      "monthlyPrice": 67,
+      "features": [
+        "Advanced automation",
+        "More stores",
+        "Priority support"
+      ]
+    },
+    {
+      "name": "Enterprise",
+      "monthlyPrice": 197,
+      "features": [
+        "High volume",
+        "Dedicated support",
+        "Custom limits"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Register via the Cerell referral URL so attribution sticks. Then connect your store and suppliers in the AutoDS dashboard."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://mcp.autods.com/mcp via OAuth (Cognito). Run connect autods, open authUrl, approve. Callback is fixed at http://localhost:2048/callback (pre-registered). Docs: https://help.autods.com/en/articles/15505185-autods-claude-mcp-connector-connect-claude-to-your-autods-account-search-products-and-manage-your-store"
+    }
+  ],
+  "createdAt": "2026-10-30T13:25:00.000Z",
+  "updatedAt": "2026-11-30T17:54:17.807Z",
+  "statusNote": "Demoted 2026-11-23: off-narrative for infra launch catalog (see docs/ops/launch-scorecard.md)",
+  "settlementReady": true,
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "dropship",
+      "dropshipping",
+      "product research"
+    ],
+    "excludeTerms": []
+  }
+}

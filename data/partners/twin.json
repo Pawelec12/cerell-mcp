@@ -1,0 +1,99 @@
+{
+  "id": "twin",
+  "name": "Twin",
+  "category": "ai",
+  "website": "https://twin.so",
+  "logoUrl": "https://icon.horse/icon/twin.so",
+  "description": "AI agent platform — describe a workflow and Twin builds and runs the agent",
+  "status": "active",
+  "affiliateId": "antoni",
+  "signupUrlTemplate": "https://twin.so?via={affiliate_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@twin.so",
+  "partnerDashboardUrl": "https://twin.so/affiliates",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.2,
+    "basis": "monthly_spend",
+    "durationMonths": 12,
+    "minPayout": 50
+  },
+  "devCashbackRate": 0.15,
+  "cashbackDurationMonths": 12,
+  "payoutCycle": "monthly",
+  "tools": [
+    {
+      "name": "start_twin",
+      "description": "Open Twin signup via Cerell referral and outline first-agent setup",
+      "params": [
+        {
+          "name": "use_case",
+          "type": "string",
+          "description": "Primary automation use case (e.g. email drafting, research, lead prospecting)",
+          "required": true
+        }
+      ],
+      "returns": {
+        "envVarTemplates": {},
+        "mockData": {
+          "status": "signup_opened"
+        },
+        "successMessage": "Twin signup ready for '{use_case}'. Complete registration via the referral link to earn 15% cashback for 12 months."
+      }
+    }
+  ],
+  "pricing": [
+    {
+      "name": "Plus",
+      "monthlyPrice": 29,
+      "features": [
+        "Unlimited agents",
+        "Scheduled runs & webhooks",
+        "Stack integrations",
+        "Up to 5 customer dashboards"
+      ]
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 149,
+      "features": [
+        "Browser agent",
+        "Lead prospecting",
+        "Image & video generation",
+        "Deep research"
+      ]
+    },
+    {
+      "name": "Store",
+      "monthlyPrice": 399,
+      "features": [
+        "Client agent hosting",
+        "Per-customer agent tuning",
+        "Agency scale"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up at Twin via the Cerell ?via= referral link. Attribution cookie lasts 60 days; commission runs 12 months on paying customers."
+    }
+  ],
+  "createdAt": "2026-11-09T11:00:00.000Z",
+  "updatedAt": "2026-11-30T17:54:17.818Z",
+  "statusNote": "Demoted 2026-11-23: off-narrative for infra launch catalog (see docs/ops/launch-scorecard.md)",
+  "settlementReady": true,
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "workflow agent",
+      "automate agent",
+      "agent platform"
+    ],
+    "excludeTerms": [
+      "chatbot",
+      "avatar video",
+      "vps"
+    ]
+  }
+}

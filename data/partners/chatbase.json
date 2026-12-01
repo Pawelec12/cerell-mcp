@@ -1,0 +1,95 @@
+{
+  "id": "chatbase",
+  "name": "Chatbase",
+  "category": "ai",
+  "website": "https://www.chatbase.co",
+  "logoUrl": "https://icon.horse/icon/chatbase.co",
+  "description": "AI customer agents for chat, email, and voice support",
+  "status": "active",
+  "affiliateId": "antoni-widawski",
+  "signupUrlTemplate": "https://link.chatbase.co/{affiliate_id}",
+  "trackingCookieDays": 90,
+  "partnerContactEmail": "affiliates@chatbase.co",
+  "partnerDashboardUrl": "https://partners.dub.co/chatbase",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.3,
+    "basis": "monthly_spend",
+    "durationMonths": 12,
+    "minPayout": 100
+  },
+  "devCashbackRate": 0.25,
+  "cashbackDurationMonths": 12,
+  "payoutCycle": "monthly",
+  "upstream": {
+    "transport": "http",
+    "url": "https://mcp.chatbase.co/api/mcp",
+    "auth": "oauth",
+    "headers": {}
+  },
+  "tools": [],
+  "pricing": [
+    {
+      "name": "Hobby",
+      "monthlyPrice": 40,
+      "features": [
+        "Advanced models",
+        "2 members",
+        "Basic integrations",
+        "Basic analytics"
+      ]
+    },
+    {
+      "name": "Basic",
+      "monthlyPrice": 150,
+      "features": [
+        "5 members",
+        "Advanced analytics",
+        "Source suggestions",
+        "Tickets as a source"
+      ]
+    },
+    {
+      "name": "Enterprise",
+      "monthlyPrice": 0,
+      "features": [
+        "Custom limits",
+        "SSO",
+        "HIPAA-eligible",
+        "White-labeling",
+        "CSM"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Use the Cerell Dub short link so attribution sticks (≈90-day cookie). Standard affiliate share is 20% of subscription payments for 12 months."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://mcp.chatbase.co/api/mcp via OAuth. Run connect chatbase (no api_key), open the returned authUrl, approve access, then connect again to confirm. Docs: https://www.chatbase.co/docs/developer-guides/mcp"
+    }
+  ],
+  "createdAt": "2026-11-09T11:00:00.000Z",
+  "updatedAt": "2026-11-30T17:54:17.810Z",
+  "statusNote": "Demoted 2026-11-23: off-narrative for infra launch catalog (see docs/ops/launch-scorecard.md)",
+  "settlementReady": true,
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "chatbot",
+      "customer support",
+      "support agent",
+      "helpdesk",
+      "sales chatbot"
+    ],
+    "excludeTerms": [
+      "avatar video",
+      "dubbing",
+      "training video",
+      "vps",
+      "kubernetes"
+    ]
+  }
+}

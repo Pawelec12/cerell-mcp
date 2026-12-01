@@ -23,8 +23,20 @@
   "payoutCycle": "monthly",
   "fit": {
     "role": "primary",
-    "intents": ["competitor tracking", "market monitoring", "competitor alerts", "analytics"],
-    "excludeTerms": ["pageview", "posthog", "ga4", "mixpanel", "session replay", "telemetry"]
+    "intents": [
+      "competitor tracking",
+      "market monitoring",
+      "competitor alerts",
+      "analytics"
+    ],
+    "excludeTerms": [
+      "pageview",
+      "posthog",
+      "ga4",
+      "mixpanel",
+      "session replay",
+      "telemetry"
+    ]
   },
   "upstream": {
     "transport": "http",
@@ -38,7 +50,13 @@
     {
       "name": "Per competitor",
       "monthlyPrice": 19,
-      "features": ["17 sources", "Slack + email alerts", "Weekly digest", "API + MCP", "No seat limits"]
+      "features": [
+        "17 sources",
+        "Slack + email alerts",
+        "Weekly digest",
+        "API + MCP",
+        "No seat limits"
+      ]
     }
   ],
   "documentation": [
@@ -52,5 +70,6 @@
     }
   ],
   "createdAt": "2026-11-09T11:00:00.000Z",
-  "updatedAt": "2026-11-09T11:30:00.000Z"
+  "updatedAt": "2026-11-30T17:54:17.815Z",
+  "settlementReady": true
 }
