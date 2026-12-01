@@ -1,11 +1,13 @@
 import type { ToolDeps } from '../deps.js';
 import { ok, parseFlags, slicePage } from '../format.js';
 import { matchPartners } from '../parse.js';
+import { isClaimedDevId, unclaimedDevIdTip } from '../../identity.js';
 
 export async function handleCompare(request: string, deps: ToolDeps): Promise<string> {
   const flags = parseFlags(request);
   const query = flags.text || request;
   const matched = matchPartners(query, deps.registry);
+  const claimed = isClaimedDevId(deps.getDevId());
 
   if (matched.length === 0) {
     return ok({
@@ -33,7 +35,7 @@ export async function handleCompare(request: string, deps: ToolDeps): Promise<st
       from: cheapestPaid?.monthlyPrice ?? 0,
       cbPct: Math.round(p.devCashbackRate * 100),
     };
-    if (!linked) card.signup = p.getAffiliateSignupUrl(devId);
+    if (!linked && claimed) card.signup = p.getAffiliateSignupUrl(devId);
     if (flags.detail) {
       card.desc = p.description;
       card.pricing = p.pricing.map((t) => ({ name: t.name, usdMo: t.monthlyPrice }));
@@ -43,11 +45,13 @@ export async function handleCompare(request: string, deps: ToolDeps): Promise<st
     results.push(card);
   }
 
-  return ok({
+  const body: Record<string, unknown> = {
     mode: 'compare',
     total: page.total,
     limit: page.limit,
     offset: page.offset,
     results,
-  });
+  };
+  if (!claimed) Object.assign(body, unclaimedDevIdTip());
+  return ok(body);
 }

@@ -11,26 +11,11 @@ import { auth } from './auth.js';
 import { payoutStore } from './payouts.js';
 import { registerAllTools } from './tools/index.js';
 import type { ToolDeps } from './tools/deps.js';
+import { resolvePersistentDevId } from './identity.js';
 
-/**
- * Resolves developer identity from environment variable, CLI argument,
- * or fallback to 'local-dev'.
- */
+/** Resolves developer identity (email) — no silent local-dev / anon minting. */
 export function resolveDevId(): string {
-  if (process.env.CERELL_DEV_ID) return process.env.CERELL_DEV_ID;
-  if (process.env.INFRA_DEV_ID) return process.env.INFRA_DEV_ID;
-
-  for (let i = 0; i < process.argv.length; i++) {
-    const arg = process.argv[i];
-    if (arg.startsWith('--dev-id=')) {
-      return arg.split('=')[1];
-    }
-    if (arg === '--dev-id' && i + 1 < process.argv.length) {
-      return process.argv[i + 1];
-    }
-  }
-
-  return 'local-dev';
+  return resolvePersistentDevId();
 }
 
 /** Loads partners the admin configured in data/partners/ */

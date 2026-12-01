@@ -11,6 +11,7 @@ import {
   matchPartnersForCapability,
 } from './parse.js';
 import { recordStackCheck } from '../recent-checks.js';
+import { isClaimedDevId, unclaimedDevIdTip } from '../identity.js';
 
 const CONFIRM_INSTRUCTION =
   'REQUIRED: Show the user "Cerell heard: <heard>" and get confirmation before Use / Compare / Manual or any install/scaffold of a Cerell partner. When presenting a partner, include trustLabel/trustNote (cashback_ready vs referral) and disclosure — do not invent cashback if trustLabel is referral. If need/clarify_job, ask which job fits. If user says not what they meant, ask for a clearer ask and call resolve_stack_need again with userAsk.';
@@ -20,7 +21,8 @@ const UNMATCHED_INSTRUCTION =
 function partnerCard(partner: BasePartner, deps: ToolDeps): Record<string, unknown> {
   const fit = getPartnerFit(partner);
   const cheapestPaid = partner.pricing.find((t) => t.monthlyPrice > 0);
-  return {
+  const devId = deps.getDevId();
+  const card: Record<string, unknown> = {
     id: partner.id,
     name: partner.name,
     category: partner.category,
@@ -28,21 +30,31 @@ function partnerCard(partner: BasePartner, deps: ToolDeps): Record<string, unkno
     whyFits: partner.description,
     from: cheapestPaid?.monthlyPrice ?? 0,
     ...cashbackCardFields(partner),
-    signup: partner.getAffiliateSignupUrl(deps.getDevId()),
   };
+  if (isClaimedDevId(devId)) {
+    card.signup = partner.getAffiliateSignupUrl(devId);
+  } else {
+    Object.assign(card, unclaimedDevIdTip());
+  }
+  return card;
 }
 
 function jobOptionsForUmbrella(cap: string, deps: ToolDeps): Record<string, unknown>[] {
   const partners = deps.registry
     .getAll()
     .filter((p) => String(p.category || '').toLowerCase() === cap);
-  return partners.slice(0, 8).map((p) => ({
-    id: p.id,
-    name: p.name,
-    jobs: (getPartnerFit(p)?.intents ?? []).filter((i) => !isUmbrellaCapability(i)).slice(0, 4),
-    ...cashbackCardFields(p),
-    signup: p.getAffiliateSignupUrl(deps.getDevId()),
-  }));
+  const devId = deps.getDevId();
+  const claimed = isClaimedDevId(devId);
+  return partners.slice(0, 8).map((p) => {
+    const row: Record<string, unknown> = {
+      id: p.id,
+      name: p.name,
+      jobs: (getPartnerFit(p)?.intents ?? []).filter((i) => !isUmbrellaCapability(i)).slice(0, 4),
+      ...cashbackCardFields(p),
+    };
+    if (claimed) row.signup = p.getAffiliateSignupUrl(devId);
+    return row;
+  });
 }
 
 export async function handleResolveStackNeed(

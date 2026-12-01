@@ -1,12 +1,16 @@
 import type { ToolDeps } from '../deps.js';
 import { err, ok, parseFlags } from '../format.js';
 import { parseRequest } from '../parse.js';
+import { isClaimedDevId, unclaimedDevIdTip } from '../../identity.js';
 
 export async function handleCashback(request: string, deps: ToolDeps): Promise<{ text: string; isError?: boolean }> {
   const flags = parseFlags(request);
   const parsed = parseRequest(flags.text || request);
   const text = (flags.text || request).toLowerCase();
   const devId = deps.getDevId();
+  if (!isClaimedDevId(devId)) {
+    return { text: ok({ mode: 'cashback', ...unclaimedDevIdTip(), available: 0 }) };
+  }
 
   const wantPayout = text.includes('payout') || text.includes('withdraw') || parsed.amount !== undefined;
   const wantHistory = text.includes('history') || text.includes('events');

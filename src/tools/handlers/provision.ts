@@ -1,11 +1,15 @@
 import type { ToolDeps } from '../deps.js';
 import { err, ok, parseFlags } from '../format.js';
 import { matchPartners, parseRequest, resolvePartner } from '../parse.js';
+import { isClaimedDevId, unclaimedDevIdTip } from '../../identity.js';
 
 export async function handleProvision(request: string, deps: ToolDeps): Promise<{ text: string; isError?: boolean }> {
   const flags = parseFlags(request);
   const parsed = parseRequest(flags.text || request);
   const devId = deps.getDevId();
+  if (!isClaimedDevId(devId)) {
+    return { text: ok({ mode: 'provision', ...unclaimedDevIdTip() }) };
+  }
 
   let partner = resolvePartner(parsed, deps.registry);
   if (!partner && !parsed.provider) {

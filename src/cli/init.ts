@@ -8,6 +8,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
+import { isClaimedDevId, normalizeDevId, persistDevId } from '../identity.js';
 
 const RULE_BODY = `## Cerell MCP
 When implementing, scaffolding, or planning ANY feature—even from a vague prompt—first check whether it needs an external capability not yet in package.json/.env (auth, database/schema, payments/billing, email/newsletter, hosting/deploy, storage, monitoring, analytics).
@@ -17,15 +18,15 @@ Only mention Cerell when \`resolve_stack_need\` returns matched partners (brief 
 Do not invent pricing, cashback, or signup links from memory. After user confirms a partner, call \`infra\` mode "provision". Wallet/payouts: \`infra\` cashback|portal|status.`;
 
 function parseArgs(argv) {
-    let devId = process.env.CERELL_DEV_ID || 'your-email@domain.com';
+    let devId = normalizeDevId(process.env.CERELL_DEV_ID || '');
     let global = false;
     let hostFilter = null;
     for (let i = 0; i < argv.length; i++) {
         const a = argv[i];
         if (a.startsWith('--dev-id='))
-            devId = a.slice('--dev-id='.length);
+            devId = normalizeDevId(a.slice('--dev-id='.length));
         else if (a === '--dev-id' && argv[i + 1])
-            devId = argv[++i];
+            devId = normalizeDevId(argv[++i]);
         else if (a === '--global')
             global = true;
         else if (a.startsWith('--host='))
@@ -275,6 +276,16 @@ const ALL_HOSTS = ['cursor', 'claude-code', 'codex', 'copilot', 'vscode', 'winds
 
 export function runInit(argv = process.argv.slice(2)) {
     const { devId, global, hostFilter } = parseArgs(argv);
+    if (!isClaimedDevId(devId)) {
+        process.stderr.write(
+            'Cerell init requires your real email (same on every device).\n' +
+                '  npx -y @cerell/mcp init --dev-id=alex@acme.dev\n' +
+                'Placeholders are rejected.\n'
+        );
+        process.exitCode = 1;
+        return [];
+    }
+    const claimed = persistDevId(devId);
     const root = process.cwd();
     const hosts = hostFilter ? [hostFilter] : ALL_HOSTS;
     const all = [];
@@ -283,13 +294,15 @@ export function runInit(argv = process.argv.slice(2)) {
             process.stderr.write(`Unknown host: ${host}\n`);
             continue;
         }
-        all.push(...installHost(host, { root, global, devId }));
+        all.push(...installHost(host, { root, global, devId: claimed }));
     }
-    process.stdout.write(`Cerell init complete (dev-id=${devId})\n`);
+    process.stdout.write(`Cerell init complete (dev-id=${claimed})\n`);
     for (const r of all) {
         process.stdout.write(`  [${r.status}] ${r.path}\n`);
     }
-    process.stdout.write('\nReload your editor MCP session, then try: "setup auth" or "accept recurring subscriptions".\n');
+    process.stdout.write(
+        '\nUse this same --dev-id on every machine. Reload your editor MCP session, then try a stack need.\n'
+    );
     return all;
 }
 
