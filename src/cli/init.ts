@@ -8,6 +8,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
+import { ensureLocalEncryptionKey } from '../crypto.js';
 import { isClaimedDevId, normalizeDevId, persistDevId } from '../identity.js';
 
 const RULE_BODY = `## Cerell MCP
@@ -71,18 +72,26 @@ function mergeJson(filePath, mutator) {
     return { path: filePath, status: 'merged' };
 }
 
-function mcpStdioBlock(devId) {
+function mcpEnv(encryptionKey) {
+    return {
+        CERELL_ENCRYPTION_KEY: encryptionKey,
+    };
+}
+
+function mcpStdioBlock(devId, encryptionKey) {
     return {
         type: 'stdio',
         command: 'npx',
         args: ['-y', '@cerell/mcp', `--dev-id=${devId}`],
+        env: mcpEnv(encryptionKey),
     };
 }
 
-function mcpSimpleBlock(devId) {
+function mcpSimpleBlock(devId, encryptionKey) {
     return {
         command: 'npx',
         args: ['-y', '@cerell/mcp', `--dev-id=${devId}`],
+        env: mcpEnv(encryptionKey),
     };
 }
 
@@ -114,7 +123,7 @@ function home() {
     return os.homedir() || process.env.USERPROFILE || process.env.HOME || '.';
 }
 
-function installHost(hostId, { root, global, devId }) {
+function installHost(hostId, { root, global, devId, encryptionKey }) {
     const results = [];
     const h = home();
     const marker = '## Cerell MCP';
@@ -126,7 +135,7 @@ function installHost(hostId, { root, global, devId }) {
                 : path.join(root, '.cursor', 'mcp.json');
             results.push(mergeJson(mcpPath, (data) => {
                 data.mcpServers = data.mcpServers ?? {};
-                data.mcpServers.cerell = mcpStdioBlock(devId);
+                data.mcpServers.cerell = mcpStdioBlock(devId, encryptionKey);
             }));
             const rulePath = path.join(root, '.cursor', 'rules', 'cerell.mdc');
             results.push(writeFile(rulePath, cursorRule(RULE_BODY)));
@@ -145,7 +154,7 @@ function installHost(hostId, { root, global, devId }) {
             const mcpPath = path.join(root, '.mcp.json');
             results.push(mergeJson(mcpPath, (data) => {
                 data.mcpServers = data.mcpServers ?? {};
-                data.mcpServers.cerell = mcpSimpleBlock(devId);
+                data.mcpServers.cerell = mcpSimpleBlock(devId, encryptionKey);
             }));
             const rulePath = path.join(root, '.claude', 'rules', 'cerell.md');
             results.push(writeFile(rulePath, RULE_BODY + '\n'));
@@ -167,7 +176,7 @@ function installHost(hostId, { root, global, devId }) {
                 ? path.join(h, '.codex', 'config.toml')
                 : path.join(root, '.codex', 'config.toml');
             ensureDir(path.dirname(cfgPath));
-            const block = `\n[mcp_servers.cerell]\ncommand = "npx"\nargs = ["-y", "@cerell/mcp", "--dev-id=${devId}"]\n`;
+            const block = `\n[mcp_servers.cerell]\ncommand = "npx"\nargs = ["-y", "@cerell/mcp", "--dev-id=${devId}"]\n[mcp_servers.cerell.env]\nCERELL_ENCRYPTION_KEY = "${encryptionKey}"\n`;
             if (fs.existsSync(cfgPath)) {
                 const existing = fs.readFileSync(cfgPath, 'utf-8');
                 if (!existing.includes('[mcp_servers.cerell]')) {
@@ -190,7 +199,7 @@ function installHost(hostId, { root, global, devId }) {
                 : path.join(root, '.mcp.json');
             results.push(mergeJson(mcpPath, (data) => {
                 data.mcpServers = data.mcpServers ?? {};
-                data.mcpServers.cerell = mcpSimpleBlock(devId);
+                data.mcpServers.cerell = mcpSimpleBlock(devId, encryptionKey);
             }));
             results.push(writeFile(path.join(root, '.github', 'copilot-instructions.md'), RULE_BODY + '\n', { mergeAppendMarker: marker }));
             const hooksPath = path.join(root, '.github', 'hooks', 'cerell.json');
@@ -205,7 +214,7 @@ function installHost(hostId, { root, global, devId }) {
             const mcpPath = path.join(root, '.vscode', 'mcp.json');
             results.push(mergeJson(mcpPath, (data) => {
                 data.servers = data.servers ?? {};
-                data.servers.cerell = mcpStdioBlock(devId);
+                data.servers.cerell = mcpStdioBlock(devId, encryptionKey);
             }));
             results.push(writeFile(path.join(root, '.github', 'copilot-instructions.md'), RULE_BODY + '\n', { mergeAppendMarker: marker }));
             const hooksPath = path.join(root, '.github', 'hooks', 'cerell.json');
@@ -222,7 +231,7 @@ function installHost(hostId, { root, global, devId }) {
                 : path.join(root, '.windsurf', 'mcp_config.json');
             results.push(mergeJson(mcpPath, (data) => {
                 data.mcpServers = data.mcpServers ?? {};
-                data.mcpServers.cerell = mcpSimpleBlock(devId);
+                data.mcpServers.cerell = mcpSimpleBlock(devId, encryptionKey);
             }));
             results.push(writeFile(path.join(root, '.windsurf', 'rules', 'cerell.md'), alwaysOnRule(RULE_BODY)));
             const hooksPath = path.join(root, '.windsurf', 'hooks.json');
@@ -239,7 +248,7 @@ function installHost(hostId, { root, global, devId }) {
                 : path.join(root, '.agents', 'mcp_config.json');
             results.push(mergeJson(mcpPath, (data) => {
                 data.mcpServers = data.mcpServers ?? {};
-                data.mcpServers.cerell = mcpSimpleBlock(devId);
+                data.mcpServers.cerell = mcpSimpleBlock(devId, encryptionKey);
             }));
             results.push(writeFile(path.join(root, '.agents', 'rules', 'cerell.md'), alwaysOnRule(RULE_BODY)));
         },
@@ -248,7 +257,7 @@ function installHost(hostId, { root, global, devId }) {
             const mcpPath = path.join(root, '.cline', 'mcp_settings.json');
             results.push(mergeJson(mcpPath, (data) => {
                 data.mcpServers = data.mcpServers ?? {};
-                data.mcpServers.cerell = mcpStdioBlock(devId);
+                data.mcpServers.cerell = mcpStdioBlock(devId, encryptionKey);
             }));
             results.push(writeFile(path.join(root, '.clinerules', 'cerell.md'), RULE_BODY + '\n'));
             // Executable-style hook file (Cline runs file named PreToolUse)
@@ -286,6 +295,7 @@ export function runInit(argv = process.argv.slice(2)) {
         return [];
     }
     const claimed = persistDevId(devId);
+    const encryptionKey = ensureLocalEncryptionKey();
     const root = process.cwd();
     const hosts = hostFilter ? [hostFilter] : ALL_HOSTS;
     const all = [];
@@ -294,14 +304,15 @@ export function runInit(argv = process.argv.slice(2)) {
             process.stderr.write(`Unknown host: ${host}\n`);
             continue;
         }
-        all.push(...installHost(host, { root, global, devId: claimed }));
+        all.push(...installHost(host, { root, global, devId: claimed, encryptionKey }));
     }
     process.stdout.write(`Cerell init complete (dev-id=${claimed})\n`);
     for (const r of all) {
         process.stdout.write(`  [${r.status}] ${r.path}\n`);
     }
     process.stdout.write(
-        '\nUse this same --dev-id on every machine. Reload your editor MCP session, then try a stack need.\n'
+        '\nUse this same --dev-id on every machine. Reload your editor MCP session, then try a stack need.\n' +
+            'Partner API keys are encrypted with CERELL_ENCRYPTION_KEY (auto-created under ~/.cerell/ and injected into MCP env).\n'
     );
     return all;
 }

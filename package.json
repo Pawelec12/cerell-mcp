@@ -1,7 +1,7 @@
 {
   "name": "@cerell/mcp",
   "version": "0.2.4",
-  "description": "Cerell MCP server — provision, monitor, and earn cashback on your infrastructure stack from AI code editors",
+  "description": "Cerell MCP — provision infra from AI editors and earn cashback. Set CERELL_DEV_ID (email) and CERELL_ENCRYPTION_KEY (encrypts saved partner API keys; init can generate one).",
   "type": "module",
   "bin": {
     "cerell": "bin/cerell.js",

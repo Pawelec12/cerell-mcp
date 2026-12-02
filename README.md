@@ -40,6 +40,19 @@ One tool — `infra(mode, request)` — covers compare → provision → connect
 
 ---
 
+## Setup (dev id + encryption key)
+
+| Variable | Required? | Purpose |
+|---|---|---|
+| `CERELL_DEV_ID` | **Yes** (real email) | Stable id for cashback attribution — same on every device |
+| `CERELL_ENCRYPTION_KEY` | **Recommended** (required if `NODE_ENV`/`CERELL_ENV`=production) | Encrypts partner API keys / OAuth tokens stored on your machine |
+
+Easiest path — `init` creates the key under `~/.cerell/` and injects it into MCP `env`:
+
+```bash
+npx -y @cerell/mcp init --dev-id=you@yourdomain.com
+```
+
 ## Quickstart
 
 ```bash

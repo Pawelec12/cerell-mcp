@@ -32,6 +32,13 @@ Init flags:
   --dev-id=<email>   Developer wallet id
   --global           Prefer user-home MCP configs where supported
   --host=<id>        Only one host: cursor|claude-code|codex|copilot|vscode|windsurf|antigravity|cline
+
+Env:
+  CERELL_DEV_ID            Same as --dev-id (email)
+  CERELL_ENCRYPTION_KEY    Encrypts saved partner API keys / OAuth tokens on disk.
+                           Required when NODE_ENV or CERELL_ENV is production.
+                           Prefer: npx -y @cerell/mcp init (auto-creates ~/.cerell/encryption-key
+                           and injects it into MCP config env).
 `);
     return;
   }
