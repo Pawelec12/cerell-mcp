@@ -106,7 +106,11 @@ export interface Connection {
 
 // ===== Affiliate & Cashback =====
 
-export type AffiliateEventStatus = "pending" | "confirmed" | "rejected";
+export type AffiliateEventStatus =
+  | "pending"
+  | "partially_settled"
+  | "confirmed"
+  | "rejected";
 
 /** A single tracked affiliate event */
 export interface AffiliateEvent {
@@ -117,10 +121,17 @@ export interface AffiliateEvent {
   type: "signup" | "provision" | "upgrade" | "usage";
   estimatedRevenue: number;
   cashbackAmount: number;
+  /** Portion cleared by partner settlement (Available). */
+  unlockedAmount?: number;
   timestamp: string;
   status: AffiliateEventStatus;
   confirmedAt?: string | null;
   rejectionReason?: string | null;
+  settlementHistory?: {
+    settlementId: string;
+    amountUnlocked: number;
+    unlockedAt: string;
+  }[];
 }
 
 /** Cashback balance for a developer */
@@ -133,6 +144,12 @@ export interface CashbackBalance {
   pending: number;
   /** Total lifetime confirmed cashback earned */
   lifetimeEarned: number;
+  byPartner?: {
+    partner: string;
+    available: number;
+    pending: number;
+    status: "settled" | "partially_settled" | "awaiting_partner_settlement";
+  }[];
   lastUpdated: string;
 }
 

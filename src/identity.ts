@@ -28,7 +28,8 @@ export function getCerellConfigDir(): string {
 }
 
 export function normalizeDevId(raw: unknown): string {
-  return String(raw ?? '').trim();
+  // Canonical wallet / sub_id key = lowercase email (matches Cerell backend)
+  return String(raw ?? '').trim().toLowerCase();
 }
 
 /** Safe to attribute cashback / affiliate signups. */

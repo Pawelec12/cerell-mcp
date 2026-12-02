@@ -18,6 +18,12 @@ test("rejects placeholders anon and non-emails", () => {
   assert.equal(isClaimedDevId("dev_anon_abc"), false);
   assert.equal(isClaimedDevId("not-an-email"), false);
   assert.equal(isClaimedDevId("alex@acme.dev"), true);
+  assert.equal(isClaimedDevId("Alex@Acme.Dev"), true);
+});
+
+test("normalizeDevId lowercases emails", async () => {
+  const { normalizeDevId } = await import("../dist/identity.js");
+  assert.equal(normalizeDevId("Alex@Acme.Dev"), "alex@acme.dev");
 });
 
 test("persist + resolve does not mint local-dev", () => {

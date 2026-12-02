@@ -17,7 +17,7 @@ export async function handlePortal(_request: string, deps: ToolDeps): Promise<st
   const payload = `${devId}.${timestamp}`;
   const hmac = crypto.createHmac('sha256', secret).update(payload).digest('hex');
   const token = `${payload}.${hmac}`;
-  const baseUrl = process.env.PORTAL_BASE_URL || 'http://localhost:3000';
+  const baseUrl = (process.env.PORTAL_BASE_URL || 'https://cerell.eu').replace(/\/$/, '');
   const link = `${baseUrl}/portal?token=${encodeURIComponent(token)}`;
   return ok({ mode: 'portal', devId, link, ttl: '1h' });
 }
