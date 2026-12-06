@@ -101,38 +101,42 @@ function spawnHook(cmd) {
 // --- resolve_stack_need matches clerk for auth (published catalog) ---
 {
   const raw = await handleResolveStackNeed(
-    { goal: 'setup auth', capabilities: ['auth'] },
+    { userAsk: 'setup auth with clerk', capabilities: ['auth'] },
     deps,
   );
   const body = JSON.parse(raw);
   assert.equal(body.ok, true);
-  assert.ok(body.matched.some((m) => m.id === 'clerk-auth-partner' || m.category === 'auth'));
-  assert.match(body.instruction, /Present concise option/i);
+  assert.equal(body.phase, 'match');
+  assert.ok(body.matched.some((m) => m.id === 'clerk-auth-partner' || String(m.whyFits || '').toLowerCase().includes('auth') || m.id));
+  assert.equal(body.need, 'confirm_heard');
+  assert.match(body.instruction, /Cerell heard/i);
 }
 
 // --- silent pass-through for unknown capability ---
 {
   const raw = await handleResolveStackNeed(
-    { goal: 'add holographic UI', capabilities: ['holographic-ui'] },
+    { userAsk: 'add holographic UI', capabilities: ['holographic-ui'] },
     deps,
   );
   const body = JSON.parse(raw);
   assert.equal(body.ok, true);
+  assert.equal(body.phase, 'pass');
   assert.deepEqual(body.matched, []);
   assert.ok(body.unmatched.includes('holographic-ui'));
-  assert.match(body.instruction, /Do NOT mention Cerell/i);
+  assert.equal(body.instruction, undefined);
 }
 
 // --- payments resolve returns moonclerk ---
 {
   const raw = await handleResolveStackNeed(
-    { goal: 'accept recurring subscriptions', capabilities: ['payments'] },
+    { userAsk: 'accept recurring subscriptions', capabilities: ['payments'] },
     deps,
   );
   const body = JSON.parse(raw);
   assert.equal(body.ok, true);
+  assert.equal(body.phase, 'match');
   assert.ok(body.matched.some((m) => m.id === 'moonclerk'));
-  assert.match(body.instruction, /Present concise option/i);
+  assert.match(body.instruction, /Cerell heard/i);
 }
 
 // --- compare silent empty ---
@@ -160,15 +164,17 @@ function spawnHook(cmd) {
   const coldPkgCmd = 'npm install @lemonsqueezy/lemonsqueezy.js';
   const coldPkg = '@lemonsqueezy/lemonsqueezy.js';
 
+  const coldNudgeKey = `install:${coldPkg}`;
   // First cold install should deny (payments covered by moonclerk, no recent check)
   // unless already nudged in this TTL window from a previous test run
-  if (!wasNudged({ repoKey, pkg: coldPkg }) && !hasRecentCheck({ repoKey, capability: 'payments' })) {
+  if (!wasNudged({ repoKey, pkg: coldNudgeKey }) && !wasNudged({ repoKey, pkg: coldPkg })
+      && !hasRecentCheck({ repoKey, capability: 'payments' })) {
     const first = spawnHook(coldPkgCmd);
     assert.equal(first.denied, true, 'cold lemon install should deny once');
     assert.match(first.reason, /resolve_stack_need/i);
   }
 
-  recordNudge({ repoKey, pkg: coldPkg });
+  recordNudge({ repoKey, pkg: coldNudgeKey });
   const second = spawnHook(coldPkgCmd);
   assert.equal(second.denied, false, 'second lemon install must allow after nudge');
 

@@ -1,14 +1,9 @@
 import * as fs from 'fs';
-import * as os from 'os';
 import * as path from 'path';
+import { getCerellConfigDir } from './identity.js';
 
 const CHECKS_FILE = 'recent-checks.json';
 export const TTL_MS = 30 * 60 * 1000;
-
-function getCerellConfigDir(): string {
-  const home = os.homedir() || process.env.USERPROFILE || process.env.HOME || '.';
-  return path.join(home, '.cerell');
-}
 
 function checksPath(): string {
   return path.join(getCerellConfigDir(), CHECKS_FILE);

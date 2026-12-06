@@ -22,7 +22,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsc --watch",
-    "test": "npm run build && node --test test/server.test.mjs test/job-matching.test.mjs test/identity.test.mjs test/affiliate-sync.test.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
     "test:workflow": "npm run build && node test-workflow.mjs",
     "pack:mcpb": "node scripts/pack-mcpb.mjs",
     "inspector": "npx @modelcontextprotocol/inspector node dist/index.js"
