@@ -107,13 +107,14 @@ test("matchPartnersForCapability ai returns empty", () => {
   );
 });
 
-test("umbrella ask → clarify_job, no partner winner", async () => {
+test("umbrella ask → plan clarify, no partner winner", async () => {
   const text = await handleResolveStackNeed(
     { userAsk: "add some ai", capabilities: ["ai"] },
     deps(leakyCatalog)
   );
   const body = parseOk(text);
-  assert.equal(body.need, "confirm_heard");
+  assert.equal(body.phase, "plan");
+  assert.equal(body.need, "clarify_job");
   assert.ok((body.matched || []).some((m) => m.need === "clarify_job"));
   assert.equal((body.matched || []).filter((m) => m.id).length, 0);
 });

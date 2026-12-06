@@ -39,6 +39,7 @@ Env:
                            Required when NODE_ENV or CERELL_ENV is production.
                            Prefer: npx -y @cerell/mcp init (auto-creates ~/.cerell/encryption-key
                            and injects it into MCP config env).
+  CERELL_HOOK=0            Disable install/stack-entry gates (always allow)
 `);
     return;
   }

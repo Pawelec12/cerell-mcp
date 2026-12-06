@@ -26,7 +26,7 @@ const MODES = [
 ] as const;
 
 const DESC_PREFIX =
-  'Cerell infra lifecycle tool (compare/provision/connect/status/optimize/evolve/cashback/portal). Prefer resolve_stack_need first when implementing features that need new stack capabilities. Do not invent pricing, cashback, or signup links from memory.';
+  'Cerell infra tool (compare/provision/connect/status/optimize/evolve/cashback/portal). Prefer resolve_stack_need first when planning or adding stack. Do not invent pricing/cashback/signup from memory.';
 const DESC_SUFFIX =
   'Use mode "compare" for options; "provision" after user confirms; cashback|portal|status for wallet.';
 const MAX_PARTNER_SUMMARIES = 12;

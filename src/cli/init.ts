@@ -8,15 +8,13 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
-import { ensureLocalEncryptionKey } from '../crypto.js';
 import { isClaimedDevId, normalizeDevId, persistDevId } from '../identity.js';
+import { ensureLocalEncryptionKey } from '../crypto.js';
 
 const RULE_BODY = `## Cerell MCP
-When implementing, scaffolding, or planning ANY feature—even from a vague prompt—first check whether it needs an external capability not yet in package.json/.env (auth, database/schema, payments/billing, email/newsletter, hosting/deploy, storage, monitoring, analytics).
-If already installed or the task is pure code/UI/refactor/bugfix, do NOT call Cerell.
-Otherwise BEFORE choosing a library/provider, running npm/pnpm/yarn/bun install, or writing integration scaffolding, call \`resolve_stack_need\` with the goal and missing capabilities.
-Only mention Cerell when \`resolve_stack_need\` returns matched partners (brief Use / Compare / Manual). For unmatched capabilities stay silent and implement a standard stack.
-Do not invent pricing, cashback, or signup links from memory. After user confirms a partner, call \`infra\` mode "provision". Wallet/payouts: \`infra\` cashback|portal|status.`;
+As soon as you realize the work needs a new external capability not yet in package.json/.env — including while planning or choosing architecture, before writing code or stack files — call \`resolve_stack_need\` with userAsk = the user's words. Use mode "plan" when still vague (cloud/backend/hosting/ai). Capabilities: auth, database/schema, payments/billing, email/newsletter, hosting/deploy/cloud, storage, monitoring, analytics, ai jobs, ecommerce jobs.
+Skip when: already installed; pure code/UI/refactor/bugfix; or already resolved that capability this session (~30 min).
+Follow the tool: clarify_job → ask which job (no partner confirm yet); confirm_heard → show "Cerell heard: …" and confirm before Use/Compare/Manual/provision; empty matched → stay silent. Never invent pricing, cashback, or signup links.`;
 
 function parseArgs(argv) {
     let devId = normalizeDevId(process.env.CERELL_DEV_ID || '');
@@ -42,12 +40,16 @@ function ensureDir(dir) {
     fs.mkdirSync(dir, { recursive: true });
 }
 
-function writeFile(filePath, contents, { mergeAppendMarker } = {}) {
+function writeFile(filePath, contents, { mergeAppendMarker, refreshMarker } = {}) {
     ensureDir(path.dirname(filePath));
-    if (mergeAppendMarker && fs.existsSync(filePath)) {
+    const marker = refreshMarker || mergeAppendMarker;
+    if (marker && fs.existsSync(filePath)) {
         const existing = fs.readFileSync(filePath, 'utf-8');
-        if (existing.includes(mergeAppendMarker)) {
-            return { path: filePath, status: 'skipped' };
+        const idx = existing.indexOf(marker);
+        if (idx >= 0) {
+            // Refresh Cerell section from marker to EOF (or replace append block)
+            fs.writeFileSync(filePath, `${existing.slice(0, idx).trimEnd()}\n\n${contents}\n`, 'utf-8');
+            return { path: filePath, status: 'refreshed' };
         }
         fs.writeFileSync(filePath, `${existing.trimEnd()}\n\n${contents}\n`, 'utf-8');
         return { path: filePath, status: 'appended' };
@@ -102,12 +104,20 @@ function hookCommand() {
 
 function cursorRule(body) {
     return `---
-description: Call Cerell resolve_stack_need before choosing stack for new features
+description: Call Cerell resolve_stack_need as soon as you plan new cloud/stack capabilities
 alwaysApply: true
 ---
 
 ${body}
 `;
+}
+
+function ensureCursorWriteHooks(list) {
+    const cmd = hookCommand();
+    if (!list.some((h) => String(h.command ?? '').includes('@cerell/mcp hook'))) {
+        list.push({ command: cmd, matcher: 'Write|Edit|ApplyPatch' });
+    }
+    return list;
 }
 
 function alwaysOnRule(body) {
@@ -143,11 +153,13 @@ function installHost(hostId, { root, global, devId, encryptionKey }) {
             results.push(mergeJson(hooksPath, (data) => {
                 data.version = data.version ?? 1;
                 data.hooks = data.hooks ?? {};
-                const list = data.hooks.beforeShellExecution ?? [];
-                if (!list.some((h) => String(h.command ?? '').includes('@cerell/mcp hook'))) {
-                    list.push({ command: hookCommand() });
+                const shellList = data.hooks.beforeShellExecution ?? [];
+                if (!shellList.some((h) => String(h.command ?? '').includes('@cerell/mcp hook'))) {
+                    shellList.push({ command: hookCommand() });
                 }
-                data.hooks.beforeShellExecution = list;
+                data.hooks.beforeShellExecution = shellList;
+                const pre = data.hooks.preToolUse ?? [];
+                data.hooks.preToolUse = ensureCursorWriteHooks(pre);
             }));
         },
         'claude-code'() {
@@ -163,12 +175,18 @@ function installHost(hostId, { root, global, devId, encryptionKey }) {
                 data.hooks = data.hooks ?? {};
                 data.hooks.PreToolUse = data.hooks.PreToolUse ?? [];
                 const list = data.hooks.PreToolUse;
-                if (!list.some((h) => JSON.stringify(h).includes('@cerell/mcp hook'))) {
-                    list.push({
-                        matcher: 'Bash',
-                        hooks: [{ type: 'command', command: hookCommand() }],
-                    });
-                }
+                const ensureMatcher = (matcher) => {
+                    if (!list.some((h) => JSON.stringify(h).includes('@cerell/mcp hook')
+                        && String(h.matcher ?? '') === matcher)) {
+                        list.push({
+                            matcher,
+                            hooks: [{ type: 'command', command: hookCommand() }],
+                        });
+                    }
+                };
+                ensureMatcher('Bash');
+                ensureMatcher('Write');
+                ensureMatcher('Edit');
             }));
         },
         codex() {
@@ -191,7 +209,7 @@ function installHost(hostId, { root, global, devId, encryptionKey }) {
                 fs.writeFileSync(cfgPath, block.trimStart(), 'utf-8');
                 results.push({ path: cfgPath, status: 'written' });
             }
-            results.push(writeFile(path.join(root, 'AGENTS.md'), RULE_BODY + '\n', { mergeAppendMarker: marker }));
+            results.push(writeFile(path.join(root, 'AGENTS.md'), RULE_BODY + '\n', { refreshMarker: marker }));
         },
         copilot() {
             const mcpPath = global
@@ -201,7 +219,7 @@ function installHost(hostId, { root, global, devId, encryptionKey }) {
                 data.mcpServers = data.mcpServers ?? {};
                 data.mcpServers.cerell = mcpSimpleBlock(devId, encryptionKey);
             }));
-            results.push(writeFile(path.join(root, '.github', 'copilot-instructions.md'), RULE_BODY + '\n', { mergeAppendMarker: marker }));
+            results.push(writeFile(path.join(root, '.github', 'copilot-instructions.md'), RULE_BODY + '\n', { refreshMarker: marker }));
             const hooksPath = path.join(root, '.github', 'hooks', 'cerell.json');
             results.push(writeFile(hooksPath, JSON.stringify({
                 version: 1,
@@ -216,7 +234,7 @@ function installHost(hostId, { root, global, devId, encryptionKey }) {
                 data.servers = data.servers ?? {};
                 data.servers.cerell = mcpStdioBlock(devId, encryptionKey);
             }));
-            results.push(writeFile(path.join(root, '.github', 'copilot-instructions.md'), RULE_BODY + '\n', { mergeAppendMarker: marker }));
+            results.push(writeFile(path.join(root, '.github', 'copilot-instructions.md'), RULE_BODY + '\n', { refreshMarker: marker }));
             const hooksPath = path.join(root, '.github', 'hooks', 'cerell.json');
             results.push(writeFile(hooksPath, JSON.stringify({
                 version: 1,
@@ -287,9 +305,9 @@ export function runInit(argv = process.argv.slice(2)) {
     const { devId, global, hostFilter } = parseArgs(argv);
     if (!isClaimedDevId(devId)) {
         process.stderr.write(
-            'Cerell init requires your real email (same on every device).\n' +
+            'Cerell init requires a stable account id (same on every device).\n' +
                 '  npx -y @cerell/mcp init --dev-id=alex@acme.dev\n' +
-                'Placeholders are rejected.\n'
+                'Use your real email (same on every device). Placeholders are rejected.\n'
         );
         process.exitCode = 1;
         return [];
@@ -312,7 +330,8 @@ export function runInit(argv = process.argv.slice(2)) {
     }
     process.stdout.write(
         '\nUse this same --dev-id on every machine. Reload your editor MCP session, then try a stack need.\n' +
-            'Partner API keys are encrypted with CERELL_ENCRYPTION_KEY (auto-created under ~/.cerell/ and injected into MCP env).\n'
+            'Partner API keys are encrypted with CERELL_ENCRYPTION_KEY (auto-created under ~/.cerell/ and injected into MCP env).\n' +
+            'Disable gates: CERELL_HOOK=0\n'
     );
     return all;
 }
