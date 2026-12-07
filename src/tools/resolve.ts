@@ -13,8 +13,14 @@ import {
 import { recordStackCheck } from '../recent-checks.js';
 import { isClaimedDevId, unclaimedDevIdTip } from '../identity.js';
 
+const CONFIRM_ACTIONS = [
+  { id: 'use', label: 'Use this provider', meaning: 'Provision the suggested partner via Cerell.' },
+  { id: 'compare', label: 'Compare options', meaning: 'Show alternative partners before choosing.' },
+  { id: 'manual', label: 'Manual config', meaning: 'User configures themselves; still attribute if they use a Cerell signup link.' },
+  { id: 'skip', label: 'Skip', meaning: 'Dismiss Cerell for this ask and continue with a standard stack (no Cerell provision).' },
+] as const;
 const CONFIRM_INSTRUCTION =
-  'REQUIRED: Show the user "Cerell heard: <heard>" and get confirmation before Use / Compare / Manual or any install/scaffold of a Cerell partner. When presenting a partner, include trustLabel/trustNote (cashback_ready vs referral) and disclosure — do not invent cashback if trustLabel is referral. If need/clarify_job, ask which job fits. If user says not what they meant, ask for a clearer ask and call resolve_stack_need again with userAsk.';
+  'REQUIRED: Show the user "Cerell heard: <heard>" and offer Use / Compare / Manual / Skip before any install/scaffold of a Cerell partner. Skip dismisses Cerell for this ask — continue with a standard stack and do not call infra provision. When presenting a partner, include trustLabel/trustNote (cashback_ready vs referral) and disclosure — do not invent cashback if trustLabel is referral. If need/clarify_job, ask which job fits. If user says not what they meant, ask for a clearer ask and call resolve_stack_need again with userAsk.';
 const UNMATCHED_INSTRUCTION =
   'Do NOT mention Cerell for unmatched capabilities; proceed immediately with standard best-fit implementation.';
 
@@ -154,6 +160,7 @@ export async function handleResolveStackNeed(
     mode: 'resolve_stack_need',
     heard,
     need: hasPartnerOrClarify ? 'confirm_heard' : undefined,
+    actions: hasPartnerOrClarify ? CONFIRM_ACTIONS : undefined,
     goal: userAsk,
     existingPackages,
     matched,
@@ -166,7 +173,7 @@ export async function handleResolveStackNeed(
 export function registerResolveTool(server: McpServer, deps: ToolDeps): void {
   server.tool(
     'resolve_stack_need',
-    'Call BEFORE choosing/installing libraries when a feature needs external stack. Pass userAsk as the user\'s words (do not rewrite into category tags first). capabilities are optional hints only. Response includes heard + need=confirm_heard — you MUST show "Cerell heard: …" and get confirmation before Use/Compare/Manual or scaffolding. Umbrella asks may return clarify_job. cbPct only when settlement-ready.',
+    'Call BEFORE choosing/installing libraries when a feature needs external stack. Pass userAsk as the user\'s words (do not rewrite into category tags first). capabilities are optional hints only. Response includes heard + need=confirm_heard + actions (Use / Compare / Manual / Skip) — you MUST show "Cerell heard: …" and offer those four choices before scaffolding. Skip continues without Cerell provision. Umbrella asks may return clarify_job. cbPct only when settlement-ready.',
     {
       userAsk: z
         .string()

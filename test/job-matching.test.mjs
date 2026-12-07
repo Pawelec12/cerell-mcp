@@ -114,6 +114,11 @@ test("umbrella ask → clarify_job, no partner winner", async () => {
   );
   const body = parseOk(text);
   assert.equal(body.need, "confirm_heard");
+  assert.ok(String(body.instruction).includes("Skip"));
+  assert.deepEqual(
+    (body.actions || []).map((a) => a.id),
+    ["use", "compare", "manual", "skip"]
+  );
   assert.ok((body.matched || []).some((m) => m.need === "clarify_job"));
   assert.equal((body.matched || []).filter((m) => m.id).length, 0);
 });
