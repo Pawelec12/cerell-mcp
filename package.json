@@ -1,6 +1,6 @@
 {
   "name": "@cerell/mcp",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Cerell MCP — provision infra from AI editors and earn cashback. Set CERELL_DEV_ID (email) and CERELL_ENCRYPTION_KEY (encrypts saved partner API keys; init can generate one).",
   "type": "module",
   "bin": {
