@@ -4,7 +4,7 @@
   "category": "hosting",
   "website": "https://www.vultr.com",
   "logoUrl": "https://icon.horse/icon/vultr.com",
-  "description": "Global cloud compute — SSD cloud servers, Kubernetes, and bare metal. Cerell earns up to $100 per referral; users get $300 in platform credits",
+  "description": "Global cloud compute — SSD cloud servers, Kubernetes, and bare metal. Referred developers can earn up to $80 cashback after the account qualifies; new accounts typically get platform credits.",
   "status": "active",
   "affiliateId": "9933558-9J",
   "signupUrlTemplate": "https://www.vultr.com/?ref={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
@@ -15,7 +15,7 @@
     "type": "one_time",
     "amountPerSignup": 100,
     "qualifyingMinSpend": 35,
-    "conditionDescription": "One-time bounty up to $100 after referred account stays active 30+ days and qualifies; $80 to developer, 20% Cerell stake",
+    "conditionDescription": "Developer cashback up to $80 after the referred Vultr account stays active 30+ days and meets the minimum spend.",
     "minPayout": 100
   },
   "devCashbackRate": 0,
@@ -73,15 +73,15 @@
   "documentation": [
     {
       "topic": "signup",
-      "content": "Sign up with the Cerell ?ref= link. Referred users typically receive startup credit; the referrer earns a $35 one-time bounty after the account stays active and meets the minimum spend."
+      "content": "Sign up with the Cerell referral link. New accounts typically receive platform credits. After the account stays active and qualifies, you can earn up to $80 cashback in your Cerell wallet."
     },
     {
       "topic": "mcp",
-      "content": "Cerell proxies https://mcp.vultr.com/mcp (read-only, public preview) via OAuth. Run connect vultr (no api_key), open the returned authUrl, approve access, then connect again. Docs: https://docs.vultr.com/reference/mcp-server/overview. Referral: one-time bounty up to $100 — $80 to the developer, 20% Cerell stake."
+      "content": "Cerell proxies https://mcp.vultr.com/mcp (read-only, public preview) via OAuth. Run connect vultr (no api_key), open the returned authUrl, approve access, then connect again. Docs: https://docs.vultr.com/reference/mcp-server/overview. Cashback: up to $80 after qualification."
     }
   ],
   "createdAt": "2026-11-09T11:00:00.000Z",
-  "updatedAt": "2026-11-30T17:54:17.819Z",
+  "updatedAt": "2026-12-16T13:47:29.408Z",
   "settlementReady": true,
   "cashbackAllowed": null,
   "mcpEnabled": true,
