@@ -7,7 +7,7 @@
   "description": "AI visibility monitoring — track brand mentions across ChatGPT, Perplexity, Gemini, and more",
   "status": "active",
   "affiliateId": "antoni",
-  "signupUrlTemplate": "https://www.chatbakers.com?via={affiliate_id}",
+  "signupUrlTemplate": "https://www.chatbakers.com?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 60,
   "partnerContactEmail": "affiliates@chatbakers.com",
   "partnerDashboardUrl": "https://www.chatbakers.com",
@@ -66,5 +66,9 @@
   ],
   "createdAt": "2026-11-09T17:00:00.000Z",
   "updatedAt": "2026-11-30T17:54:17.810Z",
-  "settlementReady": true
+  "settlementReady": true,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

@@ -1,0 +1,59 @@
+{
+  "id": "mcp-ads",
+  "name": "MCP Ads",
+  "category": "ecommerce",
+  "website": "https://mcp-ads.com",
+  "logoUrl": "https://icon.horse/icon/mcp-ads.com",
+  "description": "MCP-native advertising tooling",
+  "status": "active",
+  "affiliateId": "Y6EimKF",
+  "signupUrlTemplate": "https://mcp-ads.com/?aff={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@mcp-ads.com",
+  "partnerDashboardUrl": "https://mcp-ads.com",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.3,
+    "basis": "monthly_spend",
+    "durationMonths": 24,
+    "minPayout": 50,
+    "conditionDescription": "30% revenue share for 24 months"
+  },
+  "devCashbackRate": 0.3,
+  "cashbackDurationMonths": 24,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "mcp ads",
+      "advertising",
+      "adtech",
+      "mcp marketing"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 30% revenue share for 24 months."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://mcp-ads.com/mcp-slim via OAuth (API key also supported by vendor). Run connect mcp-ads, open authUrl, approve. Docs: https://mcp-ads.com/docs/quickstart"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://mcp-ads.com/mcp-slim",
+    "auth": "oauth",
+    "headers": {}
+  }
+}

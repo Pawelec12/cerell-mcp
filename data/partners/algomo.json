@@ -1,0 +1,58 @@
+{
+  "id": "algomo",
+  "name": "Algomo",
+  "category": "ai",
+  "website": "https://algomo.com",
+  "logoUrl": "https://icon.horse/icon/algomo.com",
+  "description": "AI customer support and chatbot platform",
+  "status": "active",
+  "affiliateId": "cerell",
+  "signupUrlTemplate": "https://algomo.com/?red={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@algomo.com",
+  "partnerDashboardUrl": "https://algomo.com",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.2,
+    "basis": "monthly_spend",
+    "durationMonths": 12,
+    "minPayout": 50,
+    "conditionDescription": "20% revenue share for 12 months"
+  },
+  "devCashbackRate": 0.2,
+  "cashbackDurationMonths": 12,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "algomo",
+      "customer support ai",
+      "support chatbot"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 20% revenue share for 12 months."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://mcp.algomo.com/mcp via OAuth. Run connect algomo, open authUrl, approve. Docs: https://www.algomo.com/docs/mcp/connect"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://mcp.algomo.com/mcp",
+    "auth": "oauth",
+    "headers": {}
+  }
+}

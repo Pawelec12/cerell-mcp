@@ -1,0 +1,57 @@
+{
+  "id": "clozure",
+  "name": "Clozure",
+  "category": "ai",
+  "website": "https://clozure.net",
+  "logoUrl": "https://icon.horse/icon/clozure.net",
+  "description": "Clozure platform",
+  "status": "active",
+  "affiliateId": "AsghATq",
+  "signupUrlTemplate": "https://clozure.net/?aff={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@clozure.net",
+  "partnerDashboardUrl": "https://clozure.net",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.5,
+    "basis": "monthly_spend",
+    "durationMonths": 12,
+    "minPayout": 50,
+    "conditionDescription": "50% revenue share for 12 months"
+  },
+  "devCashbackRate": 0.5,
+  "cashbackDurationMonths": 12,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "clozure"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 50% revenue share for 12 months."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://clozure.net/mcp/agent-onboarding. Public tools work unauthenticated; authenticated tools need agent JWT as api_key. Docs: https://clozure.net/llms.txt"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://clozure.net/mcp/agent-onboarding",
+    "headers": {
+      "Authorization": "Bearer {api_key}"
+    }
+  }
+}

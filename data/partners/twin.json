@@ -7,7 +7,7 @@
   "description": "AI agent platform — describe a workflow and Twin builds and runs the agent",
   "status": "active",
   "affiliateId": "antoni",
-  "signupUrlTemplate": "https://twin.so?via={affiliate_id}",
+  "signupUrlTemplate": "https://twin.so?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 60,
   "partnerContactEmail": "affiliates@twin.so",
   "partnerDashboardUrl": "https://twin.so/affiliates",
@@ -95,5 +95,9 @@
       "avatar video",
       "vps"
     ]
-  }
+  },
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

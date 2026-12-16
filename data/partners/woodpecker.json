@@ -1,0 +1,59 @@
+{
+  "id": "woodpecker",
+  "name": "Woodpecker",
+  "category": "email",
+  "website": "https://woodpecker.co",
+  "logoUrl": "https://icon.horse/icon/woodpecker.co",
+  "description": "Cold email outreach and sales engagement",
+  "status": "active",
+  "affiliateId": "cerell",
+  "signupUrlTemplate": "https://woodpecker.co/?red={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@woodpecker.co",
+  "partnerDashboardUrl": "https://woodpecker.co",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.2,
+    "basis": "monthly_spend",
+    "durationMonths": null,
+    "minPayout": 50,
+    "conditionDescription": "20% lifetime revenue share"
+  },
+  "devCashbackRate": 0.2,
+  "cashbackDurationMonths": null,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "cold email",
+      "woodpecker",
+      "sales outreach",
+      "email sequences"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 20% lifetime revenue share."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://api.woodpecker.co/mcp/v1 via OAuth. Run connect woodpecker, open authUrl, approve. Docs: https://developers.woodpecker.co/docs/mcp"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://api.woodpecker.co/mcp/v1",
+    "auth": "oauth",
+    "headers": {}
+  }
+}

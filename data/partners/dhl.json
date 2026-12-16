@@ -7,7 +7,7 @@
   "description": "DHL e-commerce fulfillment (warehousing, pick/pack, last-mile). No live MCP. Referral code EXT5H7 on Get a quote → €1,000 DHL voucher at go-live → Cerell pays you $800. Europe-only affiliate program.",
   "status": "active",
   "affiliateId": "EXT5H7",
-  "signupUrlTemplate": "https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network/get-a-quote.html",
+  "signupUrlTemplate": "https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network/get-a-quote.html?sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 365,
   "partnerContactEmail": "affiliates@dhl.com",
   "partnerDashboardUrl": "https://www.dhl.com/global-en/microsites/supply-chain/fulfillment-network/affiliate-program.html",
@@ -117,5 +117,9 @@
       "logistics"
     ],
     "excludeTerms": []
-  }
+  },
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

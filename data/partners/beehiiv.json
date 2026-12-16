@@ -7,7 +7,7 @@
   "description": "Newsletter platform for growth — publish, monetize, and scale email audiences",
   "status": "active",
   "affiliateId": "antoni-widawski",
-  "signupUrlTemplate": "https://www.beehiiv.com/?via={affiliate_id}",
+  "signupUrlTemplate": "https://www.beehiiv.com/?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 60,
   "partnerContactEmail": "partners@beehiiv.com",
   "partnerDashboardUrl": "https://www.beehiiv.com/partners",
@@ -88,5 +88,9 @@
   ],
   "createdAt": "2026-11-09T11:00:00.000Z",
   "updatedAt": "2026-11-30T17:54:17.808Z",
-  "settlementReady": true
+  "settlementReady": true,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

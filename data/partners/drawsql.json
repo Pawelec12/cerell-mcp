@@ -7,7 +7,7 @@
   "description": "Database ER diagram tool — design schemas, import/export SQL, AI schema review",
   "status": "active",
   "affiliateId": "antoni",
-  "signupUrlTemplate": "https://drawsql.app?via={affiliate_id}",
+  "signupUrlTemplate": "https://drawsql.app?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 60,
   "partnerContactEmail": "affiliates@drawsql.app",
   "partnerDashboardUrl": "https://drawsql.app",
@@ -70,5 +70,9 @@
   ],
   "createdAt": "2026-11-09T17:00:00.000Z",
   "updatedAt": "2026-11-30T17:54:17.812Z",
-  "settlementReady": true
+  "settlementReady": true,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

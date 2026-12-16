@@ -1,0 +1,48 @@
+{
+  "id": "velocity",
+  "name": "Velocity",
+  "category": "analytics",
+  "website": "https://velocity.fairarena.app",
+  "logoUrl": "https://icon.horse/icon/fairarena.app",
+  "description": "Velocity by FairArena — affiliate-linked growth tooling",
+  "status": "active",
+  "affiliateId": "tx0CDD0",
+  "signupUrlTemplate": "https://velocity.fairarena.app/?aff={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@fairarena.app",
+  "partnerDashboardUrl": "https://velocity.fairarena.app",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.3,
+    "basis": "monthly_spend",
+    "durationMonths": 6,
+    "minPayout": 50,
+    "conditionDescription": "30% revenue share for 6 months"
+  },
+  "devCashbackRate": 0.3,
+  "cashbackDurationMonths": 6,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "velocity",
+      "fairarena",
+      "growth"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 30% revenue share for 6 months."
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T12:38:00.000Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
+}

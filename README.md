@@ -116,7 +116,7 @@ Partner upstream MCPs (optional `upstream` in partner JSON) start **lazily** onl
 
 ## Partners
 
-Configured in `data/partners/*.json` (Neon, Clerk, Upstash, Resend, Vercel, …). Catalog size does not grow the MCP tool list.
+Configured in `data/partners/*.json` (35 partners — e.g. Vultr, beehiiv, UptimeRobot, Woodpecker, Kinde, …). Catalog size does not grow the MCP tool list.
 
 ---
 

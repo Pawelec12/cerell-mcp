@@ -7,7 +7,7 @@
   "description": "AI customer agents for chat, email, and voice support",
   "status": "active",
   "affiliateId": "antoni-widawski",
-  "signupUrlTemplate": "https://link.chatbase.co/{affiliate_id}",
+  "signupUrlTemplate": "https://link.chatbase.co/{affiliate_id}?sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 90,
   "partnerContactEmail": "affiliates@chatbase.co",
   "partnerDashboardUrl": "https://partners.dub.co/chatbase",
@@ -91,5 +91,9 @@
       "vps",
       "kubernetes"
     ]
-  }
+  },
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

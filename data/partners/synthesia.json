@@ -7,7 +7,7 @@
   "description": "AI video platform — avatars, dubbing, and studio video from text",
   "status": "active",
   "affiliateId": "antoni",
-  "signupUrlTemplate": "https://synthesia.io?via={affiliate_id}",
+  "signupUrlTemplate": "https://synthesia.io?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 60,
   "partnerContactEmail": "affiliates@synthesia.io",
   "partnerDashboardUrl": "https://www.synthesia.io/partners/affiliates",
@@ -108,5 +108,9 @@
       "support agent",
       "vps"
     ]
-  }
+  },
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

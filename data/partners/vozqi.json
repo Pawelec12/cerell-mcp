@@ -1,0 +1,56 @@
+{
+  "id": "vozqi",
+  "name": "Vozqi",
+  "category": "ai",
+  "website": "https://vozqi.com",
+  "logoUrl": "https://icon.horse/icon/vozqi.com",
+  "description": "Vozqi platform",
+  "status": "active",
+  "affiliateId": "GMyxcvX",
+  "signupUrlTemplate": "https://vozqi.com/?aff={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@vozqi.com",
+  "partnerDashboardUrl": "https://vozqi.com",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 1,
+    "basis": "monthly_spend",
+    "durationMonths": 1,
+    "minPayout": 50,
+    "conditionDescription": "100% once (first qualifying payment)"
+  },
+  "devCashbackRate": 1,
+  "cashbackDurationMonths": 1,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "vozqi"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 100% once (first qualifying payment)."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://api.vozqi.com/mcp via OAuth. Run connect vozqi, open authUrl, approve (read-only or read+write). Docs: https://vozqi.com/conectar-ia"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://api.vozqi.com/mcp",
+    "auth": "oauth",
+    "headers": {}
+  }
+}

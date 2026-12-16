@@ -7,7 +7,7 @@
   "description": "AI meeting transcription — live notes, summaries, and action items for Meet, Zoom, and Teams",
   "status": "active",
   "affiliateId": "antoni-widawski",
-  "signupUrlTemplate": "https://tactiq.io?via={affiliate_id}",
+  "signupUrlTemplate": "https://tactiq.io?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 60,
   "partnerContactEmail": "affiliates@tactiq.io",
   "partnerDashboardUrl": "https://tactiq.io",
@@ -69,5 +69,9 @@
       "avatar",
       "vps"
     ]
-  }
+  },
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

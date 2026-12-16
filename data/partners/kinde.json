@@ -1,0 +1,58 @@
+{
+  "id": "kinde",
+  "name": "Kinde",
+  "category": "auth",
+  "website": "https://kinde.com",
+  "logoUrl": "https://icon.horse/icon/kinde.com",
+  "description": "Auth and user management for modern apps. New signups get $50 platform credits.",
+  "status": "active",
+  "affiliateId": "6bb15a8ca0132666",
+  "signupUrlTemplate": "https://kinde.com/r?kinde_ref={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "partners@kinde.com",
+  "partnerDashboardUrl": "https://kinde.com",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.2,
+    "basis": "monthly_spend",
+    "durationMonths": 12,
+    "minPayout": 50,
+    "conditionDescription": "20% revenue share for 12 months; referred users receive $50 platform credits"
+  },
+  "devCashbackRate": 0.2,
+  "cashbackDurationMonths": 12,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "auth",
+      "authentication",
+      "login",
+      "oauth",
+      "sso",
+      "user management"
+    ],
+    "excludeTerms": [
+      "password reset otp only"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 20% revenue share for 12 months; referred users receive $50 platform credits."
+    },
+    {
+      "topic": "mcp",
+      "content": "Kinde Management MCP is per-business: https://YOUR_BUSINESS.kinde.com/mcp with an Environment API key (MCP-enabled). Cerell cannot proxy a shared URL; connect in the client against the customer subdomain. Docs: https://docs.kinde.com/mcp-servers/"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
+}

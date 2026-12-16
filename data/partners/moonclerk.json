@@ -7,7 +7,7 @@
   "description": "Stripe-powered payment forms — recurring billing, donations, and checkouts without code",
   "status": "active",
   "affiliateId": "antoni",
-  "signupUrlTemplate": "https://www.moonclerk.com?via={affiliate_id}",
+  "signupUrlTemplate": "https://www.moonclerk.com?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 60,
   "partnerContactEmail": "affiliates@moonclerk.com",
   "partnerDashboardUrl": "https://www.moonclerk.com",
@@ -90,5 +90,9 @@
   ],
   "createdAt": "2026-11-09T17:00:00.000Z",
   "updatedAt": "2026-11-30T17:54:17.816Z",
-  "settlementReady": true
+  "settlementReady": true,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

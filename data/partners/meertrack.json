@@ -7,7 +7,7 @@
   "description": "Competitor tracking for AI agents and teams — daily change record, Slack alerts, MCP",
   "status": "active",
   "affiliateId": "antoni",
-  "signupUrlTemplate": "https://meertrack.com?via={affiliate_id}",
+  "signupUrlTemplate": "https://meertrack.com?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 90,
   "partnerContactEmail": "affiliates@meertrack.com",
   "partnerDashboardUrl": "https://meertrack.com/affiliate-program",
@@ -18,7 +18,7 @@
     "durationMonths": null,
     "minPayout": 50
   },
-  "devCashbackRate": 0.15,
+  "devCashbackRate": 0.2,
   "cashbackDurationMonths": null,
   "payoutCycle": "monthly",
   "fit": {
@@ -71,5 +71,9 @@
   ],
   "createdAt": "2026-11-09T11:00:00.000Z",
   "updatedAt": "2026-11-30T17:54:17.815Z",
-  "settlementReady": true
+  "settlementReady": true,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

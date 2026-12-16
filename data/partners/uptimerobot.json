@@ -1,0 +1,60 @@
+{
+  "id": "uptimerobot",
+  "name": "UptimeRobot",
+  "category": "monitoring",
+  "website": "https://uptimerobot.com",
+  "logoUrl": "https://icon.horse/icon/uptimerobot.com",
+  "description": "Uptime monitoring for websites, APIs, and servers",
+  "status": "active",
+  "affiliateId": "cerell",
+  "signupUrlTemplate": "https://uptimerobot.com/?red={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@uptimerobot.com",
+  "partnerDashboardUrl": "https://uptimerobot.com",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.2,
+    "basis": "monthly_spend",
+    "durationMonths": null,
+    "minPayout": 50,
+    "conditionDescription": "20% lifetime revenue share"
+  },
+  "devCashbackRate": 0.2,
+  "cashbackDurationMonths": null,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "uptime",
+      "monitoring",
+      "status page",
+      "ping",
+      "health check"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 20% lifetime revenue share."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://mcp.uptimerobot.com/mcp via OAuth. Run connect uptimerobot (no api_key), open authUrl, approve, then connect again. Docs: https://help.uptimerobot.com/en/articles/12928342-uptimerobot-mcp-integration-guide"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://mcp.uptimerobot.com/mcp",
+    "auth": "oauth",
+    "headers": {}
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "joiin",
+  "name": "Joiin",
+  "category": "analytics",
+  "website": "https://joiin.co",
+  "logoUrl": "https://icon.horse/icon/joiin.co",
+  "description": "Financial reporting and consolidation for startups",
+  "status": "active",
+  "affiliateId": "cerell",
+  "signupUrlTemplate": "https://joiin.co/?red={affiliate_id}&utm_source=cerell&utm_medium=revshare&utm_affiliate_network=reditus&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@joiin.co",
+  "partnerDashboardUrl": "https://joiin.co",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.4,
+    "basis": "monthly_spend",
+    "durationMonths": 12,
+    "minPayout": 50,
+    "conditionDescription": "40% revenue share for 12 months"
+  },
+  "devCashbackRate": 0.4,
+  "cashbackDurationMonths": 12,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "joiin",
+      "financial reporting",
+      "consolidation",
+      "accounting reports"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 40% revenue share for 12 months."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://app-api.joiin.co/mcp via OAuth. Run connect joiin, open authUrl, approve. In Joiin: Integrations → AI Connections (MCP). Docs: https://support.joiin.co/support/solutions/articles/42000116746-joiin-intelligence-mcp-server"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://app-api.joiin.co/mcp",
+    "auth": "oauth",
+    "headers": {}
+  }
+}

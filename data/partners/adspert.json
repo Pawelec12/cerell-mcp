@@ -7,7 +7,7 @@
   "description": "AI PPC optimization for Amazon, Walmart, eBay, Google, Bing, and Mirakl marketplaces",
   "status": "active",
   "affiliateId": "antoni",
-  "signupUrlTemplate": "https://www.adspert.net?via={affiliate_id}",
+  "signupUrlTemplate": "https://www.adspert.net?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 60,
   "partnerContactEmail": "affiliates@adspert.net",
   "partnerDashboardUrl": "https://www.adspert.net",
@@ -84,5 +84,9 @@
       "marketplace ads"
     ],
     "excludeTerms": []
-  }
+  },
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

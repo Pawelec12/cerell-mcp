@@ -1,0 +1,58 @@
+{
+  "id": "warmupinbox",
+  "name": "Warmup Inbox",
+  "category": "email",
+  "website": "https://www.warmupinbox.com",
+  "logoUrl": "https://icon.horse/icon/warmupinbox.com",
+  "description": "Email warmup to improve deliverability",
+  "status": "active",
+  "affiliateId": "cerell",
+  "signupUrlTemplate": "https://www.warmupinbox.com/?red={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@warmupinbox.com",
+  "partnerDashboardUrl": "https://www.warmupinbox.com",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.2,
+    "basis": "monthly_spend",
+    "durationMonths": null,
+    "minPayout": 50,
+    "conditionDescription": "20% lifetime revenue share"
+  },
+  "devCashbackRate": 0.2,
+  "cashbackDurationMonths": null,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "email warmup",
+      "deliverability",
+      "inbox warmup"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 20% lifetime revenue share."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://mcp.warmupinbox.com/mcp (endpoint requires auth; OAuth preferred). Run connect warmupinbox, open authUrl if prompted. REST API also uses x-api-key at api.warmupinbox.com."
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://mcp.warmupinbox.com/mcp",
+    "auth": "oauth",
+    "headers": {}
+  }
+}

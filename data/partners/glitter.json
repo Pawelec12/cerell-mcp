@@ -7,7 +7,7 @@
   "description": "AI SOP software — turn a screen recording into step-by-step SOPs with screenshots and AI voiceover",
   "status": "active",
   "affiliateId": "antoni",
-  "signupUrlTemplate": "https://www.glitter.io?via={affiliate_id}",
+  "signupUrlTemplate": "https://www.glitter.io?via={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 60,
   "partnerContactEmail": "affiliates@glitter.io",
   "partnerDashboardUrl": "https://www.glitter.io",
@@ -84,5 +84,9 @@
       "avatar",
       "vps"
     ]
-  }
+  },
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }

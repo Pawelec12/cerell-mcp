@@ -1,0 +1,49 @@
+{
+  "id": "proxyscrape",
+  "name": "ProxyScrape",
+  "category": "hosting",
+  "website": "https://proxyscrape.com",
+  "logoUrl": "https://icon.horse/icon/proxyscrape.com",
+  "description": "Proxy network for scraping, anonymity, and residential/datacenter IPs",
+  "status": "active",
+  "affiliateId": "ntu3nja",
+  "signupUrlTemplate": "https://proxyscrape.com/?ref={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@proxyscrape.com",
+  "partnerDashboardUrl": "https://proxyscrape.com",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.5,
+    "basis": "monthly_spend",
+    "durationMonths": null,
+    "minPayout": 50,
+    "conditionDescription": "50% lifetime revenue share; capped at $3000 per referral"
+  },
+  "devCashbackRate": 0.5,
+  "cashbackDurationMonths": null,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "proxy",
+      "scraping",
+      "residential proxy",
+      "datacenter proxy"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 50% lifetime revenue share; capped at $3000 per referral."
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T12:00:00.000Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
+}

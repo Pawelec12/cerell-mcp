@@ -1,0 +1,57 @@
+{
+  "id": "truereview",
+  "name": "TrueReview",
+  "category": "analytics",
+  "website": "https://truereview.co",
+  "logoUrl": "https://icon.horse/icon/truereview.co",
+  "description": "Review and reputation tooling",
+  "status": "active",
+  "affiliateId": "cerell",
+  "signupUrlTemplate": "https://truereview.co/?red={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@truereview.co",
+  "partnerDashboardUrl": "https://truereview.co",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.2,
+    "basis": "monthly_spend",
+    "durationMonths": null,
+    "minPayout": 50,
+    "conditionDescription": "20% lifetime revenue share"
+  },
+  "devCashbackRate": 0.2,
+  "cashbackDurationMonths": null,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "reviews",
+      "truereview",
+      "reputation"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 20% lifetime revenue share."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies Vinkius Edge TrueReview MCP: https://edge.vinkius.com/{api_key}/mcp. Activate at https://vinkius.com/en/ai-agent-connect/truereview, paste the Edge token as api_key on connect_account. In Vinkius, enter TrueReview Access Token + Location SID. Ref: https://github.com/vinkius-labs/mcp-database/blob/main/mcps/truereview.md"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:35:21.083Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://edge.vinkius.com/{api_key}/mcp",
+    "headers": {}
+  }
+}

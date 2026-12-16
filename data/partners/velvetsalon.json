@@ -1,0 +1,48 @@
+{
+  "id": "velvetsalon",
+  "name": "Velvet Salon",
+  "category": "ecommerce",
+  "website": "https://velvet.salon",
+  "logoUrl": "https://icon.horse/icon/velvet.salon",
+  "description": "Velvet Salon platform",
+  "status": "active",
+  "affiliateId": "hmWAuu4",
+  "signupUrlTemplate": "https://velvet.salon/?aff={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@velvet.salon",
+  "partnerDashboardUrl": "https://velvet.salon",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.4,
+    "basis": "monthly_spend",
+    "durationMonths": 18,
+    "minPayout": 50,
+    "conditionDescription": "40% revenue share for 18 months"
+  },
+  "devCashbackRate": 0.4,
+  "cashbackDurationMonths": 18,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "velvet salon",
+      "salon software",
+      "booking"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 40% revenue share for 18 months."
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T12:00:00.000Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
+}

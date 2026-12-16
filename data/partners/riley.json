@@ -1,0 +1,58 @@
+{
+  "id": "riley",
+  "name": "Riley",
+  "category": "ai",
+  "website": "https://rileyai.app",
+  "logoUrl": "https://icon.horse/icon/rileyai.app",
+  "description": "Riley AI assistant",
+  "status": "active",
+  "affiliateId": "MNs2oM0",
+  "signupUrlTemplate": "https://rileyai.app/r/{affiliate_id}?sub_id={dev_id}&click_id={click_id}",
+  "trackingCookieDays": 60,
+  "partnerContactEmail": "affiliates@rileyai.app",
+  "partnerDashboardUrl": "https://rileyai.app",
+  "commission": {
+    "type": "revenue_share",
+    "rate": 0.5,
+    "basis": "monthly_spend",
+    "durationMonths": 1,
+    "minPayout": 50,
+    "conditionDescription": "50% once (first qualifying payment)"
+  },
+  "devCashbackRate": 0.5,
+  "cashbackDurationMonths": 1,
+  "payoutCycle": "monthly",
+  "fit": {
+    "role": "primary",
+    "intents": [
+      "riley",
+      "ai assistant",
+      "chatbot"
+    ]
+  },
+  "tools": [],
+  "pricing": [],
+  "documentation": [
+    {
+      "topic": "signup",
+      "content": "Sign up via Cerell referral. 50% once (first qualifying payment)."
+    },
+    {
+      "topic": "mcp",
+      "content": "Cerell proxies https://api.askriley.io/mcp via OAuth (Riley / askriley.io). Run connect riley, open authUrl, approve. Docs: https://app.askriley.io/doc/mcp"
+    }
+  ],
+  "createdAt": "2026-12-16T12:00:00.000Z",
+  "updatedAt": "2026-12-16T11:29:34.066Z",
+  "settlementReady": false,
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null,
+  "upstream": {
+    "transport": "http",
+    "url": "https://api.askriley.io/mcp",
+    "auth": "oauth",
+    "headers": {}
+  }
+}

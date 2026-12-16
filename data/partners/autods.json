@@ -7,7 +7,7 @@
   "description": "Dropshipping automation — product import, price/stock sync, and order fulfillment",
   "status": "active",
   "affiliateId": "NjEwNDc2Mg==",
-  "signupUrlTemplate": "https://platform.autods.com/register?ref={affiliate_id}",
+  "signupUrlTemplate": "https://platform.autods.com/register?ref={affiliate_id}&sub_id={dev_id}&click_id={click_id}",
   "trackingCookieDays": 30,
   "partnerContactEmail": "affiliates@autods.com",
   "partnerDashboardUrl": "https://platform.autods.com",
@@ -81,5 +81,9 @@
       "product research"
     ],
     "excludeTerms": []
-  }
+  },
+  "cashbackAllowed": null,
+  "mcpEnabled": true,
+  "complianceAttestedAt": null,
+  "complianceAttestedBy": null
 }
