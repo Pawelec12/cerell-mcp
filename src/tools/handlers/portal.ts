@@ -1,6 +1,6 @@
 import * as crypto from 'crypto';
 import type { ToolDeps } from '../deps.js';
-import { ok } from '../format.js';
+import { ok, err } from '../format.js';
 import { isClaimedDevId, unclaimedDevIdTip } from '../../identity.js';
 
 export async function handlePortal(_request: string, deps: ToolDeps): Promise<string> {
@@ -8,11 +8,13 @@ export async function handlePortal(_request: string, deps: ToolDeps): Promise<st
   if (!isClaimedDevId(devId)) {
     return ok({ mode: 'portal', ...unclaimedDevIdTip() });
   }
-  const secret =
-    process.env.DEV_SESSION_SECRET ||
-    process.env.CERELL_ENCRYPTION_KEY ||
-    process.env.ADMIN_TOKEN ||
-    'cerell_dev_default_session_secret_2026_x87y';
+  const secret = process.env.DEV_SESSION_SECRET?.trim();
+  if (!secret) {
+    return err(
+      'DEV_SESSION_SECRET is required to sign portal links. Set DEV_SESSION_SECRET in your environment (never reuse CERELL_ENCRYPTION_KEY or ADMIN_TOKEN).',
+      { mode: 'portal' },
+    );
+  }
   const timestamp = Date.now().toString();
   const payload = `${devId}.${timestamp}`;
   const hmac = crypto.createHmac('sha256', secret).update(payload).digest('hex');

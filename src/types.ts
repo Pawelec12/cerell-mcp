@@ -126,6 +126,7 @@ export interface AffiliateEvent {
   timestamp: string;
   status: AffiliateEventStatus;
   confirmedAt?: string | null;
+  synced?: boolean;
   rejectionReason?: string | null;
   settlementHistory?: {
     settlementId: string;

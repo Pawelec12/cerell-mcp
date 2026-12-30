@@ -8,14 +8,18 @@ import { isClaimedDevId } from './identity.js';
 const SYNC_TIMEOUT_MS = 2500;
 
 /** Best-effort push of local MCP events to Cerell so admin settlement can unlock them. */
-async function syncEventToCerell(event: AffiliateEvent): Promise<void> {
-  if (process.env.CERELL_DISABLE_SYNC === '1') return;
-  if (!isClaimedDevId(event.devId)) return;
+async function syncEventToCerell(event: AffiliateEvent): Promise<boolean> {
+  if (process.env.CERELL_DISABLE_SYNC === '1') return false;
+  if (!isClaimedDevId(event.devId)) return false;
   const baseUrl = (process.env.CERELL_API_URL || 'https://cerell.eu').replace(/\/$/, '');
   try {
-    await fetch(`${baseUrl}/api/mcp/events`, {
+    const ingestSecret = process.env.CERELL_INGEST_SECRET?.trim();
+    const res = await fetch(`${baseUrl}/api/mcp/events`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(ingestSecret ? { Authorization: `Bearer ${ingestSecret}` } : {}),
+      },
       body: JSON.stringify({
         id: event.id,
         devId: String(event.devId).trim().toLowerCase(),
@@ -24,11 +28,25 @@ async function syncEventToCerell(event: AffiliateEvent): Promise<void> {
         type: event.type,
         estimatedRevenue: event.estimatedRevenue,
         cashbackAmount: event.cashbackAmount,
+        ...(process.env.CERELL_CLIENT_LABEL?.trim()
+          ? { clientLabel: process.env.CERELL_CLIENT_LABEL.trim() }
+          : {}),
+        ...(process.env.CERELL_SEAT_EMAIL?.trim()
+          ? { seatEmail: process.env.CERELL_SEAT_EMAIL.trim().toLowerCase() }
+          : {}),
       }),
       signal: AbortSignal.timeout(SYNC_TIMEOUT_MS),
     });
-  } catch {
-    // never fail local MCP when offline / API down
+    if (!res.ok) {
+      console.error(`[cerell/sync] event ${event.id} rejected with HTTP ${res.status}; will retry later`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    // never fail local MCP when offline / API down; log to stderr only (stdout is MCP stdio)
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error(`[cerell/sync] failed to sync event ${event.id}: ${msg}`);
+    return false;
   }
 }
 
@@ -64,10 +82,28 @@ export class AffiliateTracker {
       rejectionReason: null,
     };
 
+    newEvent.synced = false;
     this.events.push(newEvent);
     await this.saveEvents();
-    await syncEventToCerell(newEvent);
+    await this.retryUnsyncedEvents();
     return newEvent;
+  }
+
+  async retryUnsyncedEvents(): Promise<void> {
+    if (process.env.CERELL_DISABLE_SYNC === '1') return;
+    const pending = this.events.filter((e) => e.synced === false && isClaimedDevId(e.devId));
+    if (pending.length === 0) return;
+    let changed = false;
+    for (const ev of pending) {
+      const ok = await syncEventToCerell(ev);
+      if (ok) {
+        ev.synced = true;
+        changed = true;
+      }
+    }
+    if (changed) {
+      await this.saveEvents();
+    }
   }
 
   async confirmEvent(eventId: string): Promise<AffiliateEvent | null> {
